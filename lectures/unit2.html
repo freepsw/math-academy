@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>2단원 · 정수와 유리수 — 막둥이 중1 수학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+</head>
+<body>
+
+<header class="top-header">
+  <button class="back-btn" style="display:flex" onclick="window.location.href='../index.html'">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <h1 class="header-title">2단원 · 정수와 유리수</h1>
+  <button class="header-action" onclick="toggleTheme()" aria-label="다크모드 전환">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</header>
+
+<div class="page active" id="page-unit2" style="display:block"></div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<script src="../shared/core.js"></script>
+<script src="../shared/problems-engine.js"></script>
+<script src="unit2-data.js"></script>
+<script>
+  loadState();
+  const t = localStorage.getItem('mathGrade1Theme');
+  if (t) document.documentElement.setAttribute('data-theme', t);
+  renderUnit(2);
+</script>
+</body>
+</html>

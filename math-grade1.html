@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>깨봉수학 중1 — 세범이의 수학 완전정복</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   01-styles.css — CSS Design System
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── CSS Variables ── */
+:root,[data-theme="light"]{
+  --color-bg:#f7f6f2;--color-surface:#fdfcfa;--color-surface-2:#fff;
+  --color-surface-offset:#edeae5;--color-divider:#dcd9d5;--color-border:#d4d1ca;
+  --color-text:#1a1814;--color-text-muted:#6b6a66;--color-text-faint:#b0afa9;
+  --color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-light:#e0f0ee;
+  --color-accent:#d97706;--color-accent-light:#fef3c7;
+  --color-success:#437a22;--color-success-light:#d4dfcc;
+  --color-error:#a12c7b;--color-error-light:#f5e6f0;
+  --color-unit1:#2563eb;--color-unit1-light:#dbeafe;
+  --color-unit2:#7c3aed;--color-unit2-light:#ede9fe;
+  --color-unit3:#dc2626;--color-unit3-light:#fee2e2;
+  --color-unit4:#059669;--color-unit4-light:#d1fae5;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 16px rgba(0,0,0,.1);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.14);
+  --radius-sm:6px;--radius-md:12px;--radius-lg:20px;--radius-xl:28px;
+  --font-body:'Noto Sans KR',sans-serif;--font-display:'Noto Serif KR',serif;
+}
+[data-theme="dark"]{
+  --color-bg:#111110;--color-surface:#1a1917;--color-surface-2:#222120;
+  --color-surface-offset:#1f1e1c;--color-divider:#2a2927;--color-border:#353432;
+  --color-text:#e8e7e3;--color-text-muted:#8a8986;--color-text-faint:#5a5956;
+  --color-primary:#4f98a3;--color-primary-hover:#3a7d88;--color-primary-light:#1c3437;
+  --color-accent:#f59e0b;--color-accent-light:#2d2512;
+  --color-success:#6daa45;--color-success-light:#1e3218;
+  --color-error:#d163a7;--color-error-light:#2d1422;
+  --color-unit1:#60a5fa;--color-unit1-light:#1e2d4a;
+  --color-unit2:#a78bfa;--color-unit2-light:#2d2152;
+  --color-unit3:#f87171;--color-unit3-light:#3d1515;
+  --color-unit4:#34d399;--color-unit4-light:#0d3426;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.5);
+}
+
+/* ── Base Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font-body);background:var(--color-bg);color:var(--color-text);line-height:1.7;font-size:16px;transition:background .3s,color .3s;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+a{color:var(--color-primary);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:var(--color-primary-light)}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+
+/* ── Top Header ── */
+.top-header{position:sticky;top:0;z-index:100;background:var(--color-surface);border-bottom:1px solid var(--color-border);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;backdrop-filter:blur(12px)}
+.header-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;flex:1;text-align:center}
+.back-btn,.header-action{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--color-text-muted);transition:background .2s}
+.back-btn:hover,.header-action:hover{background:var(--color-surface-offset)}
+
+/* ── SPA Page System ── */
+.page{display:none;padding:16px;padding-bottom:80px;max-width:600px;margin:0 auto}
+.page.active{display:block}
+
+/* ── Bottom Navigation ── */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;height:60px;background:var(--color-surface);border-top:1px solid var(--color-border);display:flex;backdrop-filter:blur(12px)}
+.bottom-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.65rem;font-weight:500;color:var(--color-text-muted);cursor:pointer;transition:color .2s;-webkit-tap-highlight-color:transparent}
+.bottom-nav-item.active{color:var(--color-primary);font-weight:700}
+.bottom-nav-item svg{width:22px;height:22px}
+
+/* ── Welcome Section ── */
+.welcome-section{padding:24px 0 16px}
+.welcome-title{font-family:var(--font-display);font-size:1.6rem;font-weight:700;line-height:1.3}
+.welcome-sub{color:var(--color-text-muted);margin-top:4px;font-size:.95rem}
+
+/* ── Progress Card ── */
+.progress-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
+.progress-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-label{font-size:.85rem;color:var(--color-text-muted);font-weight:500}
+.progress-pct{font-size:1.8rem;font-weight:900;color:var(--color-primary)}
+.progress-bar-track{background:var(--color-surface-offset);border-radius:99px;height:10px;overflow:hidden;margin-bottom:8px}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--color-primary),var(--color-success));border-radius:99px;transition:width .6s ease}
+.progress-text{font-size:.8rem;color:var(--color-text-muted)}
+.progress-motiv{font-size:.8rem;color:var(--color-primary);font-weight:600;margin-top:4px}
+
+/* ── Section Headers ── */
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.section-title{font-size:1rem;font-weight:700}
+.section-subtitle{font-size:.95rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+
+/* ── Unit Cards Grid ── */
+.unit-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.unit-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px;position:relative;overflow:hidden;transition:box-shadow .25s,transform .25s;cursor:pointer}
+.unit-card:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.unit-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.unit-emoji{font-size:1.5rem}
+.unit-badge{font-size:.65rem;font-weight:700;padding:3px 8px;border-radius:99px}
+.status-done{background:var(--color-success-light);color:var(--color-success)}
+.status-progress{background:var(--color-primary-light);color:var(--color-primary)}
+.status-wait{background:var(--color-surface-offset);color:var(--color-text-faint)}
+.unit-card-num{font-size:.75rem;color:var(--color-text-muted);font-weight:600}
+.unit-card-title{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.unit-card-progress{display:flex;align-items:center;gap:8px}
+.mini-progress-bar{flex:1;height:6px;background:var(--color-surface-offset);border-radius:99px;overflow:hidden}
+.mini-progress-fill{height:100%;border-radius:99px;transition:width .4s}
+.unit-card-fraction{font-size:.75rem;font-weight:600;color:var(--color-text-muted);min-width:28px}
+.unit-locked{opacity:.6}
+.lock-overlay{position:absolute;top:16px;right:16px;color:var(--color-text-faint)}
+
+/* ── Quick Action Cards ── */
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.quick-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:20px 16px;text-align:center;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.quick-card:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.quick-icon{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;background:var(--color-primary-light);color:var(--color-primary);display:flex;align-items:center;justify-content:center}
+.quick-label{font-size:.85rem;font-weight:700;margin-bottom:2px}
+.quick-count{font-size:.75rem;color:var(--color-text-muted)}
+
+/* ── Quote Banner ── */
+.quote-banner{background:linear-gradient(135deg,var(--color-accent),#e67e22);border-radius:var(--radius-lg);padding:24px 20px;margin-bottom:24px;position:relative;overflow:hidden}
+.quote-text{color:#fff;font-size:.9rem;font-weight:600;line-height:1.6;position:relative;z-index:1}
+.quote-banner::after{content:'';position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;background:rgba(255,255,255,.1);border-radius:50%}
+
+/* ── Unit Detail: Progress ── */
+.unit-progress-section{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px;margin-bottom:16px}
+.unit-progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600;font-size:.9rem}
+.unit-progress-frac{font-size:.85rem;color:var(--color-text-muted)}
+
+/* ── Concept Boxes ── */
+.concept-section{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.concept-box{border-radius:var(--radius-lg);padding:16px;border-left:4px solid var(--color-primary)}
+.concept-why{background:var(--color-accent-light);border-color:var(--color-accent)}
+.concept-analogy{background:var(--color-primary-light);border-color:var(--color-primary)}
+.concept-box-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;color:var(--color-accent)}
+.concept-analogy .concept-box-title{color:var(--color-primary)}
+.concept-box p{font-size:.875rem;line-height:1.7;color:var(--color-text)}
+
+/* ── Formula Cards ── */
+.formula-section{margin-bottom:16px}
+.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formula-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:12px;border-left:4px solid var(--color-primary)}
+.formula-name{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-faint);margin-bottom:4px}
+.formula-eq{font-size:1rem;font-weight:700;color:var(--color-primary);font-family:var(--font-display)}
+.formula-desc{font-size:.75rem;color:var(--color-text-muted);margin-top:4px;line-height:1.5}
+
+/* ── Mistakes Section ── */
+.mistakes-section{margin-bottom:16px;background:var(--color-error-light);border-radius:var(--radius-lg);padding:16px}
+.warning-title{color:var(--color-error)}
+.warning-title::before{content:'⚠️ '}
+.mistakes-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.mistakes-list li{font-size:.85rem;line-height:1.6;padding-left:16px;position:relative}
+.mistakes-list li::before{content:'•';position:absolute;left:0;color:var(--color-error);font-weight:700}
+
+/* ── Demo Section ── */
+.demo-section{margin-bottom:16px}
+.demo-card{background:var(--color-surface-2);border:2px solid var(--color-border);border-radius:var(--radius-xl);padding:20px;margin-bottom:16px}
+.demo-card h3{font-size:1rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.demo-badge{font-size:.65rem;background:var(--color-success-light);color:var(--color-success);padding:2px 8px;border-radius:99px;font-weight:700}
+
+/* ── Demo 1: Factor Tree ── */
+.factor-input-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.factor-input-row input{width:90px;padding:8px;border:2px solid var(--color-border);border-radius:var(--radius-md);font-size:1rem;font-weight:700;text-align:center;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)}
+.factor-input-row input:focus{outline:none;border-color:var(--color-unit1)}
+#factorSVG{width:100%;max-width:540px;margin:0 auto;display:block;min-height:200px}
+.factor-result{margin-top:8px;font-size:.9rem;color:var(--color-text-muted);text-align:center}
+.factor-result strong{color:var(--color-unit1);font-size:1.1rem}
+
+/* ── Demo 2: Number Line ── */
+.number-line-wrap{overflow-x:auto;margin-bottom:8px}
+#numberLineSVG{display:block;margin:0 auto;max-width:100%;cursor:pointer}
+.abs-result{text-align:center;margin-top:8px;font-size:.9rem;min-height:1.5rem;font-weight:600;color:var(--color-unit2)}
+
+/* ── Demo 3: Balance ── */
+.balance-wrap{text-align:center}
+#balanceSVG{width:100%;max-width:500px;margin:0 auto;display:block}
+.balance-steps{margin-top:12px}
+.balance-step{background:var(--color-surface-offset);border-radius:var(--radius-md);padding:10px 12px;margin:6px 0;font-size:.85rem;text-align:left;border-left:3px solid var(--color-unit3);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:all .4s ease}
+.balance-step.show{opacity:1;transform:none}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--color-unit3);color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.balance-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+
+/* ── Demo 4: Coordinate ── */
+.coord-wrap{text-align:center}
+#coordCanvas{border:2px solid var(--color-border);border-radius:var(--radius-lg);cursor:crosshair;max-width:100%;display:block;margin:0 auto;background:var(--color-surface-2)}
+.coord-info{margin-top:8px;font-size:.9rem;font-weight:600;color:var(--color-unit4);min-height:1.5rem}
+.coord-points-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.coord-point-tag{padding:2px 8px;border-radius:99px;font-size:.75rem;font-weight:600;background:var(--color-unit4-light);color:var(--color-unit4)}
+
+/* ── Demo 5: Proportional Graph ── */
+#propCanvas{border:2px solid var(--color-border);border-radius:var(--radius-lg);max-width:100%;display:block;margin:0 auto;background:var(--color-surface-2)}
+.prop-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.prop-controls label{font-size:.85rem;font-weight:600}
+.prop-controls input[type="range"]{width:140px;accent-color:var(--color-unit4)}
+.prop-controls select{padding:6px 10px;border-radius:var(--radius-md);border:2px solid var(--color-border);background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);font-size:.85rem}
+.prop-k-display{font-size:1rem;font-weight:700;color:var(--color-unit4);min-width:40px;text-align:center}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:var(--radius-md);font-weight:600;font-size:.875rem;transition:all .2s;cursor:pointer;min-height:44px}
+.btn-primary{background:var(--color-primary);color:#fff}
+.btn-primary:hover{background:var(--color-primary-hover)}
+.btn-unit1{background:var(--color-unit1);color:#fff}
+.btn-unit2{background:var(--color-unit2);color:#fff}
+.btn-unit3{background:var(--color-unit3);color:#fff}
+.btn-unit4{background:var(--color-unit4);color:#fff}
+.btn-sm{padding:6px 12px;font-size:.8rem;min-height:36px}
+.btn-ghost{border:2px solid var(--color-border);color:var(--color-text-muted)}
+.btn-ghost:hover{background:var(--color-surface-offset)}
+.btn-danger{background:var(--color-error);color:#fff}
+
+/* ── Problems ── */
+.problems-section{margin-bottom:16px}
+.prob-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px;transition:box-shadow .2s}
+.prob-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.prob-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:#fff;flex-shrink:0}
+.prob-level{font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:99px;flex-shrink:0}
+.prob-level.easy{background:var(--color-success-light);color:var(--color-success)}
+.prob-level.medium{background:var(--color-primary-light);color:var(--color-primary)}
+.prob-level.hard{background:var(--color-accent-light);color:var(--color-accent)}
+.prob-q{font-weight:600;margin-bottom:12px;line-height:1.6;font-size:.925rem;white-space:pre-line}
+.prob-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.prob-choice{padding:10px;border-radius:var(--radius-md);border:2px solid var(--color-border);text-align:center;font-size:.875rem;cursor:pointer;transition:all .2s;background:var(--color-bg);min-height:44px;display:flex;align-items:center;justify-content:center}
+.prob-choice:hover{border-color:var(--color-primary);background:var(--color-primary-light)}
+.prob-choice.correct{border-color:var(--color-success);background:var(--color-success-light);color:var(--color-success);font-weight:600;pointer-events:none}
+.prob-choice.wrong{border-color:var(--color-error);background:var(--color-error-light);color:var(--color-error);font-weight:600;pointer-events:none}
+.prob-choice.disabled{pointer-events:none;opacity:.6}
+.prob-hint-btn{font-size:.8rem;color:var(--color-text-muted);padding:6px 12px;border-radius:99px;border:1px solid var(--color-border);transition:all .2s;min-height:36px}
+.prob-hint-btn:hover{background:var(--color-accent-light);color:var(--color-accent);border-color:var(--color-accent)}
+.prob-hint{background:var(--color-accent-light);border-radius:var(--radius-md);padding:10px 12px;font-size:.85rem;margin-top:8px;display:none}
+.prob-hint.show{display:block}
+.prob-explanation{background:var(--color-primary-light);border-radius:var(--radius-md);padding:12px;font-size:.85rem;margin-top:8px;display:none;border-left:3px solid var(--color-primary)}
+.prob-explanation.show{display:block}
+.prob-explanation h4{color:var(--color-primary);font-size:.75rem;font-weight:700;margin-bottom:6px;letter-spacing:.05em;text-transform:uppercase}
+.feedback{padding:8px 12px;border-radius:var(--radius-md);font-size:.85rem;font-weight:600;margin-top:8px;display:none}
+.feedback.show{display:flex;align-items:center;gap:6px}
+.feedback.correct-fb{background:var(--color-success-light);color:var(--color-success)}
+.feedback.wrong-fb{background:var(--color-error-light);color:var(--color-error)}
+
+/* ── YouTube Cards ── */
+.yt-grid{display:grid;gap:12px;margin-bottom:20px}
+.yt-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;transition:box-shadow .2s;cursor:pointer;display:flex;gap:12px;padding:12px}
+.yt-card:hover{box-shadow:var(--shadow-sm)}
+.yt-thumb{width:120px;height:68px;border-radius:var(--radius-sm);overflow:hidden;flex-shrink:0;position:relative;background:var(--color-surface-offset)}
+.yt-thumb img{width:100%;height:100%;object-fit:cover}
+.yt-play-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3)}
+.yt-play-icon svg{filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.yt-info{flex:1;min-width:0}
+.yt-channel{font-size:.65rem;font-weight:700;color:var(--color-primary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.yt-title{font-size:.8rem;font-weight:600;line-height:1.4;margin-bottom:4px;color:var(--color-text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt-desc{font-size:.72rem;color:var(--color-text-muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt-unit-badge{display:inline-block;font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:99px;margin-top:4px}
+
+/* ── Notes Page ── */
+.notes-empty{text-align:center;padding:60px 20px;color:var(--color-text-muted)}
+.notes-empty-icon{font-size:3rem;margin-bottom:12px}
+.note-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px}
+.note-q{font-weight:600;font-size:.9rem;margin-bottom:8px}
+.note-detail{font-size:.8rem;color:var(--color-text-muted);margin-bottom:8px}
+.note-actions{display:flex;gap:8px}
+
+/* ── Resources Page ── */
+.resource-section{margin-bottom:24px}
+.resource-section h3{font-size:1rem;font-weight:700;margin-bottom:12px}
+.book-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.book-step{font-size:.65rem;font-weight:700;padding:4px 8px;border-radius:99px;background:var(--color-primary-light);color:var(--color-primary);flex-shrink:0}
+.book-info{flex:1}
+.book-name{font-weight:700;font-size:.9rem}
+.book-meta{font-size:.75rem;color:var(--color-text-muted)}
+.roadmap-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.roadmap-table th{text-align:left;padding:8px;background:var(--color-surface-offset);font-weight:700;font-size:.75rem}
+.roadmap-table td{padding:8px;border-bottom:1px solid var(--color-divider)}
+.routine-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px}
+.routine-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-divider)}
+.routine-item:last-child{border-bottom:none}
+.routine-num{width:28px;height:28px;border-radius:50%;background:var(--color-primary);color:#fff;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.routine-text{font-size:.85rem;flex:1}
+.routine-time{font-size:.75rem;color:var(--color-primary);font-weight:700;flex-shrink:0}
+
+/* ── Settings Page ── */
+.setting-group{margin-bottom:24px}
+.setting-group-title{font-size:.8rem;font-weight:700;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.setting-item{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.setting-item:hover{background:var(--color-surface-offset)}
+.setting-label{font-size:.9rem;font-weight:600}
+.setting-desc{font-size:.75rem;color:var(--color-text-muted)}
+.toggle{width:48px;height:28px;border-radius:99px;background:var(--color-surface-offset);border:2px solid var(--color-border);position:relative;transition:all .3s;cursor:pointer;flex-shrink:0}
+.toggle.on{background:var(--color-primary);border-color:var(--color-primary)}
+.toggle::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .3s;box-shadow:var(--shadow-sm)}
+.toggle.on::after{transform:translateX(20px)}
+.app-info{text-align:center;padding:24px;color:var(--color-text-muted);font-size:.8rem}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--color-text);color:var(--color-bg);padding:10px 24px;border-radius:99px;font-size:.85rem;font-weight:600;z-index:9999;transition:transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--shadow-lg);white-space:nowrap;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:var(--color-surface);border-radius:var(--radius-xl);padding:24px;max-width:400px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.philosophy-modal h3{font-family:var(--font-display);font-size:1.2rem;margin-bottom:12px}
+.philosophy-modal p{font-size:.9rem;color:var(--color-text-muted);margin-bottom:8px;line-height:1.6}
+.philosophy-modal .btn{margin-top:12px;width:100%;justify-content:center}
+
+/* ── Concept Hook Banner ── */
+.concept-hook{background:linear-gradient(135deg,#fef9c3,#fef3c7);border-left:4px solid var(--color-accent);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:16px;font-size:.925rem;font-weight:600;line-height:1.6;color:#92400e;display:flex;align-items:center;gap:10px}
+.concept-hook::before{content:'💡';font-size:1.3rem;flex-shrink:0}
+[data-theme="dark"] .concept-hook{background:linear-gradient(135deg,#2d2512,#1a1814);color:#fbbf24;border-color:#f59e0b}
+
+/* ── Story Section ── */
+.story-section{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px;margin-bottom:16px}
+.story-section h4{font-size:.95rem;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.story-section p{font-size:.875rem;line-height:1.75;color:var(--color-text)}
+.story-example{background:var(--color-accent-light);border-radius:var(--radius-md);padding:12px;margin-top:10px;font-size:.85rem;line-height:1.6;border-left:3px solid var(--color-accent);color:var(--color-text)}
+.story-example strong{color:var(--color-accent);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+
+/* ── Concept Cards ── */
+.concept-cards{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.concept-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px;position:relative;overflow:hidden}
+.concept-card-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.concept-card-num{width:28px;height:28px;border-radius:50%;color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.concept-card-title{font-size:.95rem;font-weight:700}
+.concept-simple{font-size:.875rem;line-height:1.7;color:var(--color-text);margin-bottom:12px}
+.concept-diagram{margin-bottom:12px;border-radius:var(--radius-md);overflow:hidden}
+.concept-diagram svg{display:block;width:100%;height:auto}
+.concept-formal{background:var(--color-surface-offset);border-radius:var(--radius-md);padding:10px 14px;margin-bottom:8px;font-size:.9rem;font-weight:700;font-family:var(--font-display);color:var(--color-primary)}
+.concept-tip{font-size:.8rem;color:var(--color-accent);font-weight:600;padding:6px 10px;background:var(--color-accent-light);border-radius:var(--radius-sm);display:inline-block}
+
+/* ── Worked Example ── */
+.worked-example-section{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:16px;margin-bottom:16px}
+.worked-example-section h4{font-size:.95rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.worked-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--color-divider)}
+.worked-step:last-child{border-bottom:none}
+.worked-step-num{width:24px;height:24px;border-radius:50%;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.worked-step-expr{font-size:.925rem;font-weight:700;font-family:var(--font-display);color:var(--color-text)}
+.worked-step-note{font-size:.8rem;color:var(--color-text-muted);margin-top:2px}
+
+/* ── Enhanced Hint & Explanation ── */
+.hint-concept{background:var(--color-primary-light);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:6px;font-size:.85rem;line-height:1.6;color:var(--color-primary);font-weight:600}
+.hint-approach{background:var(--color-accent-light);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:6px;font-size:.85rem;line-height:1.6;color:#92400e}
+[data-theme="dark"] .hint-approach{color:#fbbf24}
+.hint-tip{display:inline-block;background:linear-gradient(135deg,#fff7ed,#ffedd5);border-radius:var(--radius-sm);padding:6px 10px;font-size:.8rem;font-weight:600;color:#c2410c}
+[data-theme="dark"] .hint-tip{background:linear-gradient(135deg,#2d1f0e,#1a1814);color:#fb923c}
+.explain-concept-review{background:var(--color-primary-light);border-left:3px solid var(--color-primary);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:10px;font-size:.85rem;line-height:1.6;color:var(--color-text)}
+.explain-steps{display:flex;flex-direction:column;gap:0;margin-bottom:10px}
+.explain-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--color-divider)}
+.explain-step:last-child{border-bottom:none}
+.explain-step-num{width:24px;height:24px;border-radius:50%;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;background:var(--color-primary)}
+.explain-step-expr{font-size:.9rem;font-weight:700;font-family:var(--font-display);color:var(--color-text)}
+.explain-step-note{font-size:.8rem;color:var(--color-text-muted);margin-top:2px}
+.explain-diagram{margin:12px 0;border-radius:var(--radius-md);overflow:hidden}
+.explain-diagram svg{display:block;width:100%;height:auto}
+.explain-wrong{background:var(--color-error-light);border-left:3px solid var(--color-error);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:8px;font-size:.85rem;line-height:1.6;color:var(--color-text)}
+.explain-wrong::before{content:'⚠️ 자주 하는 실수: ';font-weight:700;color:var(--color-error)}
+.explain-takeaway{display:inline-block;background:var(--color-success-light);border-radius:var(--radius-sm);padding:6px 12px;font-size:.85rem;font-weight:700;color:var(--color-success)}
+.explain-takeaway::before{content:'✅ '}
+
+/* ── Responsive ── */
+@media(max-width:375px){
+  .formula-grid{grid-template-columns:1fr}
+  .prob-choices{grid-template-columns:1fr}
+  .quick-actions{grid-template-columns:1fr}
+}
+@media(min-width:768px){
+  .page{max-width:700px;padding:24px}
+  .unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .formula-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1200px){
+  .page{max-width:800px}
+}
+</style>
+</head>
+<body>
+
+<!-- Top Header -->
+<header class="top-header" id="topHeader">
+  <button class="back-btn" id="backBtn" onclick="navigate('home')" style="display:none">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <h1 class="header-title" id="headerTitle">깨봉수학 중1</h1>
+  <button class="header-action" onclick="toggleTheme()" aria-label="다크모드 전환">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</header>
+
+<!-- Page containers -->
+<div id="page-home" class="page"></div>
+<div id="page-unit1" class="page"></div>
+<div id="page-unit2" class="page"></div>
+<div id="page-unit3" class="page"></div>
+<div id="page-unit4" class="page"></div>
+<div id="page-notes" class="page"></div>
+<div id="page-resources" class="page"></div>
+<div id="page-settings" class="page"></div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-item active" data-nav="home" onclick="navigate('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>홈</span>
+  </div>
+  <div class="bottom-nav-item" data-nav="lectures" onclick="navigate('unit1')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <span>내 강의</span>
+  </div>
+  <div class="bottom-nav-item" data-nav="notes" onclick="navigate('notes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>오답노트</span>
+  </div>
+  <div class="bottom-nav-item" data-nav="settings" onclick="navigate('settings')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>설정</span>
+  </div>
+</nav>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// 02-infra.js — SPA Infrastructure
+// ══════════════════════════════════════════════════════════════
+
+const state = {
+  solved: new Set(),
+  wrongNotes: [],
+  unlockedUnits: [true, true, true, true],
+  currentPage: 'home',
+};
+
+const PAGE_TITLES = {
+  home:'깨봉수학 중1', unit1:'1단원 · 소인수분해', unit2:'2단원 · 정수와 유리수',
+  unit3:'3단원 · 일차방정식', unit4:'4단원 · 좌표와 그래프',
+  notes:'오답노트', resources:'학습 자료', settings:'설정',
+};
+
+function navigate(page) {
+  state.currentPage = page;
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+  const navMap = {home:'home',unit1:'lectures',unit2:'lectures',unit3:'lectures',unit4:'lectures',notes:'notes',settings:'settings',resources:'settings'};
+  const activeNav = document.querySelector(`.bottom-nav-item[data-nav="${navMap[page]||'home'}"]`);
+  if (activeNav) activeNav.classList.add('active');
+  document.getElementById('headerTitle').textContent = PAGE_TITLES[page] || '깨봉수학 중1';
+  document.getElementById('backBtn').style.display = (page === 'home') ? 'none' : 'flex';
+  switch(page){
+    case 'home': renderHome(); break;
+    case 'unit1': renderUnit(1); break;
+    case 'unit2': renderUnit(2); break;
+    case 'unit3': renderUnit(3); break;
+    case 'unit4': renderUnit(4); break;
+    case 'notes': renderNotes(); break;
+    case 'resources': renderResources(); break;
+    case 'settings': renderSettings(); break;
+  }
+  window.scrollTo(0, 0);
+  location.hash = page;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function updateProgress() {
+  const total = 16, done = state.solved.size, pct = Math.round((done/total)*100);
+  const bar = document.getElementById('progressBar');
+  const txt = document.getElementById('progressText');
+  if (bar) bar.style.width = pct + '%';
+  if (txt) txt.textContent = `${done} / ${total} 문제 완료`;
+  if (done === total) showToast('모든 문제를 풀었어요! 대단해요!');
+}
+
+function unlockCheck() {
+  // 모든 단원 자유 접근 — 잠금 없음
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = (html.getAttribute('data-theme')||'light') === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  const btn = document.querySelector('.header-action');
+  if (btn) btn.innerHTML = next === 'dark'
+    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+function showModal(content) {
+  document.getElementById('modalContent').innerHTML = content;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+const themeObserver = new MutationObserver(() => { if (typeof refreshAllDemos === 'function') refreshAllDemos(); });
+themeObserver.observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+window.addEventListener('hashchange', () => {
+  const hash = location.hash.replace('#','') || 'home';
+  if (hash !== state.currentPage) navigate(hash);
+});
+
+// ══════════════════════════════════════════════════════════════
+// 03-pages.js — Dashboard & Unit Detail Pages
+// ══════════════════════════════════════════════════════════════
+
+const UNIT_DATA = {
+  1: {
+    title:'소인수분해', emoji:'🌳', color:'var(--color-unit1)', colorLight:'var(--color-unit1-light)',
+    why:'세상 모든 물질이 원자로 이루어지듯, 모든 자연수도 소수라는 "수의 원자"로 쪼갤 수 있습니다. 소인수분해는 그 쪼개는 방법입니다.',
+    analogy:'소수(Prime)는 곱셈의 "알맹이"입니다. 12 = 2 × 2 × 3 — 더 이상 쪼갤 수 없는 소수들의 곱으로 표현한 것이 소인수분해입니다.',
+    hook:'12개의 레고로 직사각형을 몇 가지로 만들 수 있을까? 그게 약수의 개수야!',
+    story:{title:'레고 블록으로 이해하는 소인수분해',body:'레고 세트를 생각해봐! 복잡한 작품도 결국 기본 블록 몇 종류로 만들었잖아? 숫자도 마찬가지야. 모든 숫자는 "소수"라는 기본 블록의 조합이야. 예를 들어 12는 2 블록 2개와 3 블록 1개로 만든 거지. 소인수분해는 이렇게 숫자를 기본 블록으로 분해하는 거야!',realExample:'과자 60개를 친구들에게 똑같이 나눠주려면? 60 = 2² × 3 × 5니까, 2명·3명·4명·5명·6명… 다양한 인원에게 나눠줄 수 있어!'},
+    concepts:[
+      {id:'c1_1',title:'소수 판별법',simple:'소수란 약수가 딱 2개뿐인 수야. 1과 자기 자신으로만 나눠지는 특별한 수! 1은 약수가 1개뿐이라 소수가 아니야.',diagram:'diagramPrimeGrid',formal:'소수: 1보다 큰 자연수 중 1과 자기 자신만을 약수로 가지는 수',tip:'2는 유일한 짝수 소수! 나머지 짝수는 모두 합성수야.'},
+      {id:'c1_2',title:'소인수분해 방법',simple:'가장 작은 소수(2)부터 차례대로 나눠봐. 더 이상 나눌 수 없을 때까지! 나눈 소수들을 곱하면 원래 수가 돼.',diagram:'diagramDivLadder',formal:'N = p₁ᵃ × p₂ᵇ × … (소수들의 곱)',tip:'항상 가장 작은 소수부터! 2 → 3 → 5 → 7 순서로 나눠봐.'},
+      {id:'c1_3',title:'약수의 개수 구하기',simple:'소인수분해 결과에서 각 지수에 1을 더한 뒤 곱하면 약수의 개수가 나와!',diagram:'diagramDivisorGrid',formal:'N = pᵃ × qᵇ 일 때 약수의 개수 = (a+1)(b+1)',tip:'12 = 2² × 3¹ → (2+1)(1+1) = 6개. 실제 약수: 1,2,3,4,6,12'}
+    ],
+    workedExample:{title:'60을 소인수분해해보자!',steps:[
+      {expr:'60 ÷ 2 = 30',note:'가장 작은 소수 2로 나누기'},
+      {expr:'30 ÷ 2 = 15',note:'또 2로 나눌 수 있어!'},
+      {expr:'15 ÷ 3 = 5',note:'2로 안 나눠지니 다음 소수 3으로'},
+      {expr:'5는 소수!',note:'더 이상 나눌 수 없으니 멈춰'},
+      {expr:'60 = 2² × 3 × 5',note:'나눈 소수들을 모아 거듭제곱으로 정리!'}
+    ]},
+    formulas:[
+      {name:'소수(Prime)',eq:'약수가 1과 자기 자신뿐',desc:'2, 3, 5, 7, 11, 13 … (1은 소수 아님!)'},
+      {name:'거듭제곱',eq:'a × a × a = a³',desc:'같은 수를 여러 번 곱할 때 지수로 간단히'},
+      {name:'소인수분해',eq:'N = p₁ᵃ × p₂ᵇ × …',desc:'소수들만의 곱으로 나타내기'},
+      {name:'약수의 개수',eq:'(a+1)(b+1)…',desc:'p₁ᵃ × p₂ᵇ일 때 약수의 개수'},
+    ],
+    mistakes:['1을 소수로 착각 → "소수는 약수가 정확히 2개"로 기억','소인수분해 시 합성수가 남아있는데 멈추는 경우','2⁴ × 3의 약수 개수: (4+1)(1+1)=10 ← 올바름'],
+  },
+  2: {
+    title:'정수와 유리수', emoji:'🔢', color:'var(--color-unit2)', colorLight:'var(--color-unit2-light)',
+    why:'온도 −10℃, 해저 −200m, 빚 −5만원… 현실에는 음수가 넘칩니다. 정수와 유리수를 이해하면 모든 방향의 크기를 수로 표현할 수 있습니다.',
+    analogy:'수직선은 적도와 같습니다. 0을 기준으로 오른쪽(양수)은 가진 것, 왼쪽(음수)은 빚입니다. 절댓값은 0에서의 거리입니다.',
+    hook:'오늘 온도 -5℃, 어제보다 3도 올랐대. 어제 온도는?',
+    story:{title:'엘리베이터로 이해하는 정수',body:'건물 엘리베이터를 떠올려봐! 1층(지상)이 양수, 지하가 음수, 로비(0층)가 기준이야. 지하 3층에서 5층을 올라가면? (-3) + 5 = 2층! 이렇게 음수와 양수는 우리 생활 어디에나 있어.',realExample:'겨울 기온이 -8℃에서 낮에 11도 올랐다면? (-8) + 11 = 3℃! 영상 3도가 돼.'},
+    concepts:[
+      {id:'c2_1',title:'수의 체계',simple:'자연수(1, 2, 3…)에 0과 음수를 더하면 정수, 정수에 분수까지 합치면 유리수야. 마트료시카 인형처럼 안에서 밖으로 커져!',diagram:'diagramNumberSystem',formal:'자연수 ⊂ 정수 ⊂ 유리수',tip:'0은 자연수가 아니지만 정수야! 양수도 음수도 아닌 특별한 수.'},
+      {id:'c2_2',title:'절댓값',simple:'절댓값은 수직선에서 0까지의 거리야. 거리니까 항상 0 이상이지! -5와 +5는 방향만 다르고 0에서의 거리는 같아.',diagram:'diagramAbsValue',formal:'|a| = 0까지의 거리 (항상 ≥ 0)',tip:'|-7| = |+7| = 7 → 부호만 다르면 절댓값은 같아!'},
+      {id:'c2_3',title:'부호 규칙 (곱셈/나눗셈)',simple:'"적의 적은 아군"이야! 음수×음수 = 양수. 같은 편끼리는 양수, 다른 편끼리는 음수!',diagram:'diagramSignTable',formal:'(+)(+)=+, (+)(-)=-, (-)(-)=+',tip:'음수가 짝수 개 → 양수, 홀수 개 → 음수!'}
+    ],
+    workedExample:{title:'(-3) × (-4) ÷ (-2) 를 계산해보자!',steps:[
+      {expr:'(-3) × (-4) = +12',note:'음수 × 음수 = 양수 (적의 적은 아군!)'},
+      {expr:'(+12) ÷ (-2) = -6',note:'양수 ÷ 음수 = 음수 (다른 부호!)'},
+      {expr:'답: -6',note:'음수가 총 3개(홀수) → 결과는 음수'}
+    ]},
+    formulas:[
+      {name:'수의 체계',eq:'자연수 ⊂ 정수 ⊂ 유리수',desc:'자연수는 정수의 일부, 정수는 유리수의 일부'},
+      {name:'절댓값',eq:'|a| = 0까지의 거리',desc:'|-3| = 3, |+5| = 5 (항상 0 이상)'},
+      {name:'덧셈·뺄셈',eq:'같은 부호→합, 다른 부호→차',desc:'부호 같으면 더하고 그대로, 다르면 빼고 큰 쪽 부호'},
+      {name:'곱셈·나눗셈',eq:'(+)(+)=+, (+)(-)=−, (−)(−)=+',desc:'같은 부호끼리 → 양수, 다른 부호 → 음수'},
+    ],
+    mistakes:['(−3)² = 9와 −3² = −9 혼동 → 괄호 유무 확인','(−2)−(−5) = (−2)+(+5) = +3 이중 부호 처리 주의','0은 양수도 음수도 아닌 정수'],
+  },
+  3: {
+    title:'일차방정식', emoji:'⚖️', color:'var(--color-unit3)', colorLight:'var(--color-unit3-light)',
+    why:'x + 3 = 10처럼 모르는 수를 문자로 표현하고, 방정식으로 그 수를 찾습니다.',
+    analogy:'방정식은 저울입니다. 등호(=)는 균형 상태. 양쪽에 같은 것을 더하거나 빼도 저울은 균형을 유지합니다.',
+    hook:'사탕 몇 개인지 모를 때 x개라고 하면 돼. x는 비밀 상자야!',
+    story:{title:'저울로 이해하는 방정식',body:'양팔 저울을 떠올려봐! 왼쪽에 "사탕 3봉지 + 구슬 6개", 오른쪽에 "구슬 15개"가 올려져 있어서 균형이잖아? 양쪽에서 구슬 6개씩 빼도 균형! 이제 사탕 3봉지 = 구슬 9개. 한 봉지에 구슬 3개! 이게 바로 방정식 풀기야.',realExample:'형이랑 합쳐서 용돈 15000원. 형이 나보다 3000원 더 많다면? x + (x+3000) = 15000 → 내 용돈 x = 6000원!'},
+    concepts:[
+      {id:'c3_1',title:'항 · 계수 · 상수항',simple:'3x + 5에서 3x와 5가 "항"이야. 3x에서 x 앞의 숫자 3이 "계수", 문자 없는 5가 "상수항"이야.',diagram:'diagramExprLabels',formal:'3x + 5 → 항: 3x(변수항), 5(상수항) / 계수: 3',tip:'계수가 1이면 생략! x는 사실 1·x야.'},
+      {id:'c3_2',title:'이항 (항 옮기기)',simple:'등호 너머로 항을 옮기면 부호가 뒤바뀌어! x + 3 = 7에서 +3을 오른쪽으로 옮기면 x = 7 - 3이 돼.',diagram:'diagramTranspose',formal:'x + a = b → x = b - a (부호 반전)',tip:'+가 넘어가면 -, ×가 넘어가면 ÷ 로 바뀌어!'},
+      {id:'c3_3',title:'등식의 성질',simple:'저울 양쪽에 같은 걸 해도 균형은 유지돼! 양변에 같은 수를 더하거나 빼거나 곱하거나 나눠도 OK.',diagram:'diagramBalance',formal:'a = b → a ± c = b ± c, a × c = b × c',tip:'양변에 0을 곱하면 안 돼! 0 = 0이 되어 정보가 사라져.'}
+    ],
+    workedExample:{title:'2x + 3 = 11 을 풀어보자!',steps:[
+      {expr:'2x + 3 = 11',note:'주어진 방정식'},
+      {expr:'2x = 11 - 3',note:'+3을 오른쪽으로 이항 (부호 바꿔서!)'},
+      {expr:'2x = 8',note:'우변을 계산'},
+      {expr:'x = 8 ÷ 2 = 4',note:'양변을 2로 나누기'},
+      {expr:'검산: 2(4) + 3 = 11 ✓',note:'x=4를 원래 식에 대입! 맞다!'}
+    ]},
+    formulas:[
+      {name:'항과 계수',eq:'3x + 5 → 항: 3x, 5',desc:'3은 계수, x는 문자, 5는 상수항'},
+      {name:'동류항',eq:'3x + 2x = 5x',desc:'문자와 차수가 같은 항끼리만 계산 가능'},
+      {name:'등식의 성질',eq:'a=b → a±c = b±c',desc:'양변에 같은 수를 더/빼/곱/나눠도 등호 유지'},
+      {name:'이항',eq:'x+3=7 → x=7−3',desc:'한 쪽 항을 반대쪽으로 부호 바꿔서 이동'},
+    ],
+    mistakes:['이항 시 부호 변환 오류: 부호 반드시 바뀜','−(x−3) = −x+3 마이너스 골고루 분배','검산 생략 → 검산은 모든 풀이의 마지막 단계'],
+  },
+  4: {
+    title:'좌표와 그래프', emoji:'🗺️', color:'var(--color-unit4)', colorLight:'var(--color-unit4-light)',
+    why:'구글 지도에서 위치를 (위도, 경도)로 표현하듯, 수학에서도 평면 위의 점을 (x, y)로 나타냅니다.',
+    analogy:'정비례 y=ax는 "1km 달릴 때마다 칼로리 a 소모" 규칙. 반비례 y=a/x는 "빠르게 하면 시간 줄어듬" 규칙.',
+    hook:'영화관에서 "C열 5번" 좌석을 찾는 것, 그게 바로 좌표야!',
+    story:{title:'GPS로 이해하는 좌표',body:'네이버 지도 써봤지? 모든 장소에는 주소(좌표)가 있어. 수학에서도 마찬가지야! 가로(x축)와 세로(y축)가 만드는 평면에서, 모든 점은 (x, y)라는 주소를 가져. 원점(0,0)은 우리 집이라고 생각하면 돼!',realExample:'영화관 좌석 "D열 7번"은 (7, 4)와 같아! 가로로 7번째, 세로로 4번째 자리.'},
+    concepts:[
+      {id:'c4_1',title:'4개의 사분면',simple:'x축과 y축이 만나서 평면을 4구역으로 나눠. 오른쪽 위부터 반시계 방향으로 1·2·3·4사분면이야.',diagram:'diagramQuadrants',formal:'1사(+,+), 2사(-,+), 3사(-,-), 4사(+,-)',tip:'축 위의 점(예: (3,0))은 어떤 사분면에도 속하지 않아!'},
+      {id:'c4_2',title:'정비례 y = ax',simple:'x가 2배 되면 y도 2배! 항상 원점을 지나는 직선이야. a가 양수면 오른쪽 위로, 음수면 오른쪽 아래로 기울어.',diagram:'diagramProportional',formal:'y = ax (a ≠ 0), 원점을 지나는 직선',tip:'a의 절댓값이 클수록 그래프가 가파르게 기울어!'},
+      {id:'c4_3',title:'반비례 y = a/x',simple:'x가 커지면 y가 줄어들어! 그래프가 축에 가까이 가지만 절대 만나지 않는 곡선(쌍곡선)이야.',diagram:'diagramInverseProp',formal:'y = a/x (a ≠ 0), 쌍곡선',tip:'xy = a (일정)! x와 y를 곱하면 항상 같은 값이야.'}
+    ],
+    workedExample:{title:'y = -3x 의 그래프를 그려보자!',steps:[
+      {expr:'x = 0 → y = 0',note:'원점 (0, 0)을 지남 (정비례 특징!)'},
+      {expr:'x = 1 → y = -3',note:'점 (1, -3) 표시'},
+      {expr:'x = -1 → y = 3',note:'점 (-1, 3) 표시'},
+      {expr:'세 점을 직선으로 연결!',note:'a = -3 < 0 이므로 오른쪽 아래로 기울어진 직선'}
+    ]},
+    formulas:[
+      {name:'순서쌍·좌표',eq:'점 P(a, b)',desc:'x좌표 a, y좌표 b. 순서 바꾸면 다른 점!'},
+      {name:'사분면',eq:'1사:(+,+) 2사:(−,+)',desc:'3사:(−,−) 4사:(+,−). 축 위 점은 사분면 없음'},
+      {name:'정비례',eq:'y = ax (a≠0)',desc:'원점을 지나는 직선. a>0 우상향, a<0 우하향'},
+      {name:'반비례',eq:'y = a/x (a≠0)',desc:'쌍곡선. a>0 1·3사분면, a<0 2·4사분면'},
+    ],
+    mistakes:['순서쌍 x, y 순서 바꾸기 주의','축 위의 점은 어느 사분면도 아님','y=ax는 직선, y=a/x는 쌍곡선 구별'],
+  },
+};
+
+const QUOTES = [
+  '"수학은 계산이 아니라 이미지로 이해하는 것입니다." — 깨봉',
+  '"핵심을 꿰뚫어라, 꿰뚫으면 쉬워진다." — 깨봉',
+  '"쉬운 게 옳은 것이다." — 깨봉',
+  '"AI 시대, 계산은 기계가 한다. 우리는 원리를 이해한다." — 깨봉',
+];
+
+function _unitSolved(n) {
+  let c = 0;
+  for (let i = 1; i <= 4; i++) if (state.solved.has(`u${n}p${i}`)) c++;
+  return c;
+}
+
+function renderHome() {
+  const totalSolved = state.solved.size, pct = Math.round((totalSolved/16)*100);
+  const quote = QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  const motivText = pct===0?'첫 문제를 풀어볼까요?':pct<50?'좋은 출발이에요!':pct<100?'절반 넘었어요!':'모든 문제를 마스터했어요!';
+
+  const unitCards = [1,2,3,4].map(n => {
+    const u = UNIT_DATA[n], locked = !state.unlockedUnits[n-1], solved = _unitSolved(n);
+    const done = solved===4, label = done?'완료':solved>0?'진행 중':'대기';
+    const cls = done?'status-done':solved>0?'status-progress':'status-wait';
+    return `<div class="unit-card" onclick="navigate('unit${n}')">
+      <div class="unit-card-header"><span class="unit-emoji">${u.emoji}</span><span class="unit-badge ${cls}">${label}</span></div>
+      <div class="unit-card-num">단원 ${n}</div><div class="unit-card-title">${u.title}</div>
+      <div class="unit-card-progress"><div class="mini-progress-bar"><div class="mini-progress-fill" style="width:${(solved/4)*100}%;background:${u.color}"></div></div><span class="unit-card-fraction">${solved}/4</span></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('page-home').innerHTML = `
+    <section class="welcome-section"><h2 class="welcome-title">반가워요, 세범!</h2><p class="welcome-sub">수학의 본질을 꿰뚫어 볼까요?</p></section>
+    <section class="progress-card"><div class="progress-card-header"><span class="progress-label">전체 진도</span><span class="progress-pct">${pct}%</span></div>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBar" style="width:${pct}%"></div></div>
+      <p class="progress-text" id="progressText">${totalSolved} / 16 문제 완료</p><p class="progress-motiv">${motivText}</p></section>
+    <section class="unit-section"><div class="section-header"><h3 class="section-title">단원별 학습 현황</h3></div><div class="unit-grid">${unitCards}</div></section>
+    <section class="quick-actions">
+      <div class="quick-card" onclick="navigate('notes')"><div class="quick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="quick-label">오답 노트</div><div class="quick-count">${state.wrongNotes.length}개</div></div>
+      <div class="quick-card" onclick="navigate('resources')"><div class="quick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="quick-label">학습 자료</div><div class="quick-count">보기</div></div>
+    </section>
+    <section class="quote-banner"><p class="quote-text">${quote}</p></section>`;
+}
+
+function renderUnit(n) {
+  const u = UNIT_DATA[n]; if (!u) return;
+  const solved = _unitSolved(n), pct = Math.round((solved/4)*100);
+  const formulas = u.formulas.map(f => `<div class="formula-card" style="border-left-color:${u.color}"><div class="formula-name">${f.name}</div><div class="formula-eq">${f.eq}</div><div class="formula-desc">${f.desc}</div></div>`).join('');
+  const mistakes = u.mistakes.map(m => `<li>${m}</li>`).join('');
+
+  document.getElementById(`page-unit${n}`).innerHTML = `
+    <div class="unit-progress-section"><div class="unit-progress-header"><span>${u.emoji} ${u.title}</span><span class="unit-progress-frac">${solved}/4 문제</span></div><div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%;background:${u.color}"></div></div></div>
+    ${renderHookBanner(u)}
+    <div class="concept-section"><div class="concept-box concept-why"><h4 class="concept-box-title">왜 배울까?</h4><p>${u.why}</p></div><div class="concept-box concept-analogy"><h4 class="concept-box-title">쉽게 이해하기</h4><p>${u.analogy}</p></div></div>
+    ${renderStorySection(u)}
+    ${renderConceptCards(u, n)}
+    ${renderWorkedExample(u, n)}
+    <div class="formula-section"><h4 class="section-subtitle">핵심 공식 정리</h4><div class="formula-grid">${formulas}</div></div>
+    <div class="mistakes-section"><h4 class="section-subtitle warning-title">자주 하는 실수</h4><ul class="mistakes-list">${mistakes}</ul></div>
+    <div class="demo-section"><h4 class="section-subtitle">체험하기</h4><div id="demo-unit-${n}"></div></div>
+    <div class="problems-section"><h4 class="section-subtitle">연습 문제</h4><div id="probs-unit-${n}"></div></div>`;
+  initDemos(n);
+  renderProblems(n);
+}
+
+// ══════════════════════════════════════════════════════════════
+// 04-demos.js — Interactive Demos (5 types)
+// ══════════════════════════════════════════════════════════════
+
+function initDemos(unitNum) {
+  const c = document.getElementById(`demo-unit-${unitNum}`);
+  if (!c) return;
+  switch(unitNum) {
+    case 1: initFactorTreeDemo(c); break;
+    case 2: initNumberLineDemo(c); break;
+    case 3: initBalanceDemo(c); break;
+    case 4: initCoordDemo(c); initPropGraphDemo(c); break;
+  }
+}
+
+// ── Demo 1: Factor Tree ──
+function initFactorTreeDemo(container) {
+  container.innerHTML = `<div class="demo-card"><h3>🌳 소인수분해 나무 <span class="demo-badge">인터랙티브</span></h3>
+    <p style="font-size:.85rem;color:var(--color-text-muted);margin-bottom:12px">숫자를 입력하면 소인수분해 과정을 나무 형태로 보여줍니다.</p>
+    <div class="factor-input-row">
+      <input type="number" id="factorInput" value="72" min="2" max="1000">
+      <button class="btn btn-unit1 btn-sm" onclick="drawFactorTree()">나무 그리기</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('factorInput').value=36;drawFactorTree()">36</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('factorInput').value=120;drawFactorTree()">120</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('factorInput').value=504;drawFactorTree()">504</button>
+    </div>
+    <svg id="factorSVG" viewBox="0 0 540 280"></svg>
+    <div class="factor-result" id="factorResult"></div></div>`;
+  drawFactorTree();
+}
+
+function getPrimeFactors(n) {
+  const f = [];
+  for (let d = 2; d*d <= n; d++) { while (n%d===0) { f.push(d); n = Math.floor(n/d); } }
+  if (n > 1) f.push(n);
+  return f;
+}
+
+function drawFactorTree() {
+  const input = document.getElementById('factorInput');
+  if (!input) return;
+  const n = parseInt(input.value) || 72;
+  const svg = document.getElementById('factorSVG');
+  if (!svg) return;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const textColor = isDark ? '#e8e7e3' : '#1a1814';
+  const lineColor = isDark ? '#4f98a3' : '#01696f';
+  const leafColor = isDark ? '#1c3437' : '#e0f0ee';
+  const leafText = isDark ? '#4f98a3' : '#01696f';
+  svg.innerHTML = '';
+
+  function buildTree(num, x, y, spread) {
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    const factors = getPrimeFactors(num);
+    const isPrime = factors.length === 1 || num <= 1;
+    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx',x); circle.setAttribute('cy',y); circle.setAttribute('r',22);
+    circle.setAttribute('fill', isPrime ? leafColor : 'var(--color-surface)');
+    circle.setAttribute('stroke', isPrime ? leafText : lineColor); circle.setAttribute('stroke-width','2');
+    const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+    text.setAttribute('x',x); text.setAttribute('y',y+5); text.setAttribute('text-anchor','middle');
+    text.setAttribute('font-size','13'); text.setAttribute('font-weight','700');
+    text.setAttribute('fill', isPrime ? leafText : textColor);
+    text.setAttribute('font-family','Noto Sans KR,sans-serif'); text.textContent = num;
+    g.appendChild(circle); g.appendChild(text);
+    if (!isPrime && factors.length > 0) {
+      const d = factors[0], q = num/d;
+      const lx = x-spread, rx = x+spread, ny = y+60;
+      [lx, rx].forEach(cx => {
+        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+        line.setAttribute('x1',x); line.setAttribute('y1',y+22);
+        line.setAttribute('x2',cx); line.setAttribute('y2',ny-22);
+        line.setAttribute('stroke',lineColor); line.setAttribute('stroke-width','2');
+        g.appendChild(line);
+      });
+      g.appendChild(buildTree(d, lx, ny, Math.max(20, spread*.55)));
+      g.appendChild(buildTree(q, rx, ny, Math.max(20, spread*.55)));
+    }
+    return g;
+  }
+  svg.setAttribute('viewBox','0 0 540 280');
+  svg.appendChild(buildTree(n, 270, 30, 110));
+  const primes = getPrimeFactors(n);
+  const grouped = {};
+  primes.forEach(p => grouped[p] = (grouped[p]||0)+1);
+  const expr = Object.entries(grouped).map(([p,e]) => e>1?`${p}^${e}`:p).join(' × ');
+  const cnt = Object.values(grouped).reduce((a,e)=>a*(e+1),1);
+  document.getElementById('factorResult').innerHTML = `<strong>${n}</strong> = ${expr} &nbsp;|&nbsp; 약수의 개수: <strong>${cnt}</strong>개`;
+}
+
+// ── Demo 2: Number Line ──
+let nlValue = 3;
+function initNumberLineDemo(container) {
+  container.innerHTML = `<div class="demo-card"><h3>📏 수직선과 절댓값 <span class="demo-badge">인터랙티브</span></h3>
+    <p style="font-size:.85rem;color:var(--color-text-muted);margin-bottom:12px">수직선을 클릭하여 점을 이동해보세요.</p>
+    <div class="number-line-wrap"><svg id="numberLineSVG" width="560" height="120" viewBox="0 0 560 120"></svg></div>
+    <div class="abs-result" id="absResult">← 수직선을 클릭해보세요!</div>
+    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+      <button class="btn btn-ghost btn-sm" onclick="drawNumberLine(-7)">−7</button>
+      <button class="btn btn-ghost btn-sm" onclick="drawNumberLine(-3.5)">−3.5</button>
+      <button class="btn btn-ghost btn-sm" onclick="drawNumberLine(0)">0</button>
+      <button class="btn btn-ghost btn-sm" onclick="drawNumberLine(4)">+4</button>
+      <button class="btn btn-ghost btn-sm" onclick="drawNumberLine(8)">+8</button>
+    </div></div>`;
+  drawNumberLine(3);
+  document.getElementById('numberLineSVG').addEventListener('click', function(e) {
+    const rect = this.getBoundingClientRect();
+    const ratio = 560 / rect.width;
+    const svgX = (e.clientX - rect.left) * ratio;
+    const val = Math.round((svgX - 280) / 25 * 2) / 2;
+    drawNumberLine(Math.max(-10, Math.min(10, val)));
+  });
+}
+
+function drawNumberLine(val) {
+  if (val !== undefined) nlValue = val;
+  const svg = document.getElementById('numberLineSVG');
+  if (!svg) return;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const w=560, h=120, cx=w/2, lineY=60, scale=25;
+  svg.innerHTML = '';
+  svg.insertAdjacentHTML('beforeend', `<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0,0 8,3.5 0,7" fill="${isDark?'#8a8986':'#6b6a66'}"/></marker></defs>`);
+  const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',10); line.setAttribute('y1',lineY); line.setAttribute('x2',w-10); line.setAttribute('y2',lineY);
+  line.setAttribute('stroke',isDark?'#8a8986':'#6b6a66'); line.setAttribute('stroke-width','2'); line.setAttribute('marker-end','url(#arrow)');
+  svg.appendChild(line);
+  for (let i = -10; i <= 10; i++) {
+    const x = cx + i*scale;
+    const tick = document.createElementNS('http://www.w3.org/2000/svg','line');
+    tick.setAttribute('x1',x); tick.setAttribute('y1',lineY-5); tick.setAttribute('x2',x); tick.setAttribute('y2',lineY+5);
+    tick.setAttribute('stroke',isDark?'#5a5956':'#b0afa9'); tick.setAttribute('stroke-width','1.5'); svg.appendChild(tick);
+    const lbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl.setAttribute('x',x); lbl.setAttribute('y',lineY+22); lbl.setAttribute('text-anchor','middle');
+    lbl.setAttribute('font-size','11'); lbl.setAttribute('fill',isDark?'#8a8986':'#6b6a66');
+    lbl.setAttribute('font-family','Noto Sans KR,sans-serif'); lbl.textContent = i===0?'0':i; svg.appendChild(lbl);
+  }
+  if (nlValue !== 0) {
+    const absLine = document.createElementNS('http://www.w3.org/2000/svg','line');
+    absLine.setAttribute('x1',cx); absLine.setAttribute('y1',lineY-14);
+    absLine.setAttribute('x2',cx+nlValue*scale); absLine.setAttribute('y2',lineY-14);
+    absLine.setAttribute('stroke','#d97706'); absLine.setAttribute('stroke-width','3');
+    absLine.setAttribute('stroke-dasharray','5,3'); svg.appendChild(absLine);
+    const absLbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    absLbl.setAttribute('x',cx+nlValue*scale/2); absLbl.setAttribute('y',lineY-20);
+    absLbl.setAttribute('text-anchor','middle'); absLbl.setAttribute('font-size','12');
+    absLbl.setAttribute('font-weight','700'); absLbl.setAttribute('fill','#d97706');
+    absLbl.setAttribute('font-family','Noto Sans KR,sans-serif');
+    absLbl.textContent = `|${nlValue}| = ${Math.abs(nlValue)}`; svg.appendChild(absLbl);
+  }
+  const px = cx + nlValue*scale;
+  const point = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  point.setAttribute('cx',px); point.setAttribute('cy',lineY); point.setAttribute('r',9);
+  point.setAttribute('fill','#7c3aed'); point.setAttribute('stroke','#fff'); point.setAttribute('stroke-width','2');
+  svg.appendChild(point);
+  const ptLbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+  ptLbl.setAttribute('x',px); ptLbl.setAttribute('y',lineY-16); ptLbl.setAttribute('text-anchor','middle');
+  ptLbl.setAttribute('font-size','13'); ptLbl.setAttribute('font-weight','700'); ptLbl.setAttribute('fill','#7c3aed');
+  ptLbl.setAttribute('font-family','Noto Sans KR,sans-serif'); ptLbl.textContent = nlValue; svg.appendChild(ptLbl);
+
+  const type = nlValue>0?'양수 (양의 정수)':nlValue<0?'음수 (음의 정수)':'0 (양수도 음수도 아님)';
+  const el = document.getElementById('absResult');
+  if (el) el.textContent = `점 ${nlValue} → ${type} | 절댓값 |${nlValue}| = ${Math.abs(nlValue)}`;
+}
+
+// ── Demo 3: Balance Scale ──
+let balanceStep = 0;
+const balanceData = [
+  {left:'3x + 6',right:'15',label:'처음: 3x + 6 = 15',desc:'저울이 균형 상태입니다.'},
+  {left:'3x',right:'9',label:'양쪽에서 6을 빼기',desc:'3x + 6 − 6 = 15 − 6 → 3x = 9'},
+  {left:'x',right:'3',label:'양쪽을 3으로 나누기',desc:'3x ÷ 3 = 9 ÷ 3 → x = 3'},
+  {left:'3',right:'3',label:'검산: x=3 대입',desc:'3×3+6 = 15 ✅'},
+];
+
+function initBalanceDemo(container) {
+  container.innerHTML = `<div class="demo-card"><h3>⚖️ 방정식 저울 <span class="demo-badge">인터랙티브</span></h3>
+    <p style="font-size:.85rem;color:var(--color-text-muted);margin-bottom:12px">3x + 6 = 15 를 저울로 단계별로 풀어봅시다.</p>
+    <div class="balance-wrap"><svg id="balanceSVG" viewBox="0 0 500 200" width="500" height="200"></svg></div>
+    <div class="balance-steps" id="balanceSteps"></div>
+    <div class="balance-controls">
+      <button class="btn btn-unit3 btn-sm" onclick="nextBalanceStep()">다음 단계 →</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetBalance()">처음으로</button>
+    </div></div>`;
+  balanceStep = 0;
+  drawBalanceSVG(0);
+}
+
+function drawBalanceSVG(step) {
+  const svg = document.getElementById('balanceSVG');
+  if (!svg) return;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const tc=isDark?'#e8e7e3':'#1a1814', bc=isDark?'#353432':'#d4d1ca', pc=isDark?'#f87171':'#dc2626';
+  const d = balanceData[step] || balanceData[0];
+  const balanced = d.left===d.right || step===balanceData.length-1;
+  svg.innerHTML = `
+    <rect x="0" y="0" width="500" height="200" rx="12" fill="${isDark?'#222120':'#fdfcfa'}"/>
+    <rect x="245" y="140" width="10" height="50" rx="3" fill="${bc}"/>
+    <rect x="200" y="185" width="100" height="10" rx="4" fill="${bc}"/>
+    <line x1="100" y1="100" x2="400" y2="100" stroke="${balanced?'#437a22':pc}" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="250" cy="100" r="8" fill="${bc}" stroke="${isDark?'#5a5956':'#6b6a66'}" stroke-width="2"/>
+    <ellipse cx="120" cy="140" rx="55" ry="14" fill="${isDark?'#2a2927':'#e8e7e3'}" stroke="${bc}" stroke-width="2"/>
+    <line x1="120" y1="100" x2="120" y2="130" stroke="${bc}" stroke-width="2"/>
+    <ellipse cx="380" cy="140" rx="55" ry="14" fill="${isDark?'#2a2927':'#e8e7e3'}" stroke="${bc}" stroke-width="2"/>
+    <line x1="380" y1="100" x2="380" y2="130" stroke="${bc}" stroke-width="2"/>
+    <text x="120" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="${pc}" font-family="Noto Sans KR,sans-serif">${d.left}</text>
+    <text x="380" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="${isDark?'#34d399':'#059669'}" font-family="Noto Sans KR,sans-serif">${d.right}</text>
+    <text x="250" y="80" text-anchor="middle" font-size="16" font-weight="900" fill="${balanced?'#437a22':pc}" font-family="serif">${balanced?'⚖️':'='}</text>`;
+}
+
+function nextBalanceStep() {
+  if (balanceStep < balanceData.length-1) {
+    balanceStep++;
+    drawBalanceSVG(balanceStep);
+    const stepsEl = document.getElementById('balanceSteps');
+    const d = balanceData[balanceStep];
+    const step = document.createElement('div');
+    step.className = 'balance-step';
+    step.innerHTML = `<div class="step-num">${balanceStep}</div><div><strong>${d.label}</strong><br><span style="color:var(--color-text-muted);font-size:.8rem">${d.desc}</span></div>`;
+    stepsEl.appendChild(step);
+    setTimeout(() => step.classList.add('show'), 50);
+  } else { showToast('방정식 풀이 완성! x = 3'); }
+}
+
+function resetBalance() {
+  balanceStep = 0; drawBalanceSVG(0);
+  const el = document.getElementById('balanceSteps');
+  if (el) el.innerHTML = '';
+}
+
+// ── Demo 4: Coordinate Plane ──
+let coordPoints = [];
+function getCoordStyle() {
+  const d = document.documentElement.getAttribute('data-theme') === 'dark';
+  return { bg:d?'#222120':'#fdfcfa', grid:d?'#2a2927':'#edeae5', axis:d?'#5a5956':'#b0afa9', text:d?'#8a8986':'#6b6a66', bold:d?'#e8e7e3':'#1a1814' };
+}
+
+function initCoordDemo(container) {
+  container.innerHTML = `<div class="demo-card"><h3>🎯 좌표평면 <span class="demo-badge">인터랙티브</span></h3>
+    <canvas id="coordCanvas" width="460" height="380"></canvas>
+    <div class="coord-info" id="coordInfo">← 캔버스를 클릭해 점을 찍어보세요!</div>
+    <div class="coord-points-list" id="coordPointsList"></div>
+    <div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="coordPoints=[];drawCoordPlane();document.getElementById('coordPointsList').innerHTML='';document.getElementById('coordInfo').textContent='← 클릭해 점을 찍어보세요!'">지우기</button>
+      <button class="btn btn-ghost btn-sm" onclick="addSpecialPoint(-3,4)">(−3, 4)</button>
+      <button class="btn btn-ghost btn-sm" onclick="addSpecialPoint(5,-2)">(5, −2)</button>
+    </div></div>`;
+  coordPoints = [];
+  drawCoordPlane();
+  document.getElementById('coordCanvas').addEventListener('click', function(e) {
+    const rect=this.getBoundingClientRect(), W=this.width, H=this.height, cx=W/2, cy=H/2, scale=32;
+    const ratio=W/rect.width;
+    const mx=Math.round(((e.clientX-rect.left)*ratio-cx)/scale);
+    const my=Math.round(-((e.clientY-rect.top)*ratio-cy)/scale);
+    if(Math.abs(mx)>6||Math.abs(my)>6)return;
+    if(coordPoints.length>=5)coordPoints.shift();
+    coordPoints.push({x:mx,y:my}); drawCoordPlane();
+    const quad=mx>0&&my>0?'제1사분면':mx<0&&my>0?'제2사분면':mx<0&&my<0?'제3사분면':mx>0&&my<0?'제4사분면':'축 위의 점';
+    document.getElementById('coordInfo').textContent=`점 (${mx}, ${my}) → ${quad}`;
+    document.getElementById('coordPointsList').innerHTML=coordPoints.map(p=>`<span class="coord-point-tag">(${p.x}, ${p.y})</span>`).join('');
+  });
+}
+
+function addSpecialPoint(x,y) {
+  if(coordPoints.length>=5)coordPoints.shift();
+  coordPoints.push({x,y}); drawCoordPlane();
+  const quad=x>0&&y>0?'제1사분면':x<0&&y>0?'제2사분면':x<0&&y<0?'제3사분면':x>0&&y<0?'제4사분면':'축 위의 점';
+  document.getElementById('coordInfo').textContent=`점 (${x}, ${y}) → ${quad}`;
+  document.getElementById('coordPointsList').innerHTML=coordPoints.map(p=>`<span class="coord-point-tag">(${p.x}, ${p.y})</span>`).join('');
+}
+
+function drawCoordPlane() {
+  const canvas=document.getElementById('coordCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d'), W=canvas.width, H=canvas.height, cx=W/2, cy=H/2, scale=32;
+  const s=getCoordStyle();
+  ctx.fillStyle=s.bg; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=s.grid; ctx.lineWidth=1;
+  for(let i=-7;i<=7;i++){ctx.beginPath();ctx.moveTo(cx+i*scale,0);ctx.lineTo(cx+i*scale,H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,cy+i*scale);ctx.lineTo(W,cy+i*scale);ctx.stroke();}
+  ctx.strokeStyle=s.axis; ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+  ctx.fillStyle=s.text; ctx.font='bold 11px Noto Sans KR,sans-serif'; ctx.textAlign='center';
+  for(let i=-6;i<=6;i++){if(i===0)continue;ctx.fillText(i,cx+i*scale,cy+18);ctx.fillText(-i,cx-8,cy+i*scale+4);}
+  ctx.fillStyle=s.bold; ctx.font='bold 13px Noto Sans KR,sans-serif';
+  ctx.fillText('x',W-12,cy-8);ctx.fillText('y',cx+10,14);ctx.fillText('O',cx-14,cy+16);
+  ctx.fillStyle=s.text; ctx.font='bold 12px Noto Sans KR,sans-serif';
+  ctx.fillText('1사분면',cx+60,cy-80);ctx.fillText('2사분면',cx-80,cy-80);
+  ctx.fillText('3사분면',cx-80,cy+80);ctx.fillText('4사분면',cx+60,cy+80);
+  const colors=['#2563eb','#7c3aed','#dc2626','#059669','#d97706'];
+  coordPoints.forEach((pt,i)=>{
+    const px=cx+pt.x*scale, py=cy-pt.y*scale;
+    ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fillStyle=colors[i%colors.length];ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=colors[i%colors.length];ctx.font='bold 11px Noto Sans KR,sans-serif';
+    ctx.fillText(`(${pt.x},${pt.y})`,px+10,py-6);
+  });
+}
+
+// ── Demo 5: Proportional Graph ──
+function initPropGraphDemo(container) {
+  container.insertAdjacentHTML('beforeend', `<div class="demo-card"><h3>📈 정비례·반비례 그래프 <span class="demo-badge">인터랙티브</span></h3>
+    <div class="prop-controls">
+      <label>y =</label><div class="prop-k-display" id="propKDisplay">2</div><label>× x</label>
+      <input type="range" id="propSlider" min="-4" max="4" step="0.5" value="2" oninput="updatePropGraph()">
+      <select id="propType" onchange="updatePropGraph()">
+        <option value="proportional">정비례 y=ax</option>
+        <option value="inverse">반비례 y=a/x</option>
+      </select>
+    </div>
+    <canvas id="propCanvas" width="460" height="380"></canvas></div>`);
+  updatePropGraph();
+}
+
+function updatePropGraph() {
+  const slider=document.getElementById('propSlider');
+  if(!slider)return;
+  const k=parseFloat(slider.value)||2;
+  document.getElementById('propKDisplay').textContent=k;
+  const type=document.getElementById('propType').value;
+  const canvas=document.getElementById('propCanvas');
+  const ctx=canvas.getContext('2d'), W=canvas.width, H=canvas.height, cx=W/2, cy=H/2, scale=32;
+  const s=getCoordStyle();
+  ctx.fillStyle=s.bg; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=s.grid; ctx.lineWidth=1;
+  for(let i=-7;i<=7;i++){ctx.beginPath();ctx.moveTo(cx+i*scale,0);ctx.lineTo(cx+i*scale,H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,cy+i*scale);ctx.lineTo(W,cy+i*scale);ctx.stroke();}
+  ctx.strokeStyle=s.axis; ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+  ctx.fillStyle=s.text; ctx.font='bold 11px Noto Sans KR,sans-serif'; ctx.textAlign='center';
+  for(let i=-6;i<=6;i++){if(i===0)continue;ctx.fillText(i,cx+i*scale,cy+18);}
+  ctx.fillStyle=s.bold; ctx.font='bold 13px Noto Sans KR,sans-serif';
+  ctx.fillText('x',W-12,cy-8);ctx.fillText('y',cx+10,14);
+  ctx.strokeStyle=k>=0?'#059669':'#dc2626'; ctx.lineWidth=2.5;
+  if(type==='proportional'){
+    ctx.beginPath();ctx.moveTo(0,cy-(-W/2/scale)*k*scale);ctx.lineTo(W,cy-(W/2/scale)*k*scale);ctx.stroke();
+    ctx.fillStyle=k>=0?'#059669':'#dc2626';ctx.font='bold 12px Noto Sans KR,sans-serif';
+    ctx.fillText(`y = ${k}x`,cx+2*scale+20,cy-(2)*k*scale-8);
+  } else {
+    ctx.beginPath();let first=true;
+    for(let px=5;px<W-5;px++){const x=(px-cx)/scale;if(Math.abs(x)<0.3)continue;const y=k/x;const py=cy-y*scale;if(py<0||py>H){first=true;continue;}if(first){ctx.moveTo(px,py);first=false;}else ctx.lineTo(px,py);}
+    ctx.stroke();
+    ctx.fillStyle=k>=0?'#059669':'#dc2626';ctx.font='bold 12px Noto Sans KR,sans-serif';
+    ctx.fillText(`y = ${k}/x`,cx+80,cy-80);
+  }
+}
+
+function refreshAllDemos() {
+  if(document.getElementById('factorSVG')) drawFactorTree();
+  if(document.getElementById('numberLineSVG')) drawNumberLine();
+  if(document.getElementById('balanceSVG')) drawBalanceSVG(balanceStep);
+  if(document.getElementById('coordCanvas')) drawCoordPlane();
+  if(document.getElementById('propCanvas')) updatePropGraph();
+}
+
+// ══════════════════════════════════════════════════════════════
+// 04b-diagrams.js — Static SVG Diagram Functions (12)
+// ══════════════════════════════════════════════════════════════
+
+function _svgColors() {
+  const d = document.documentElement.getAttribute('data-theme') === 'dark';
+  return {
+    bg: d?'#1a1917':'#fdfcfa', text: d?'#e8e7e3':'#1a1814', muted: d?'#8a8986':'#6b6a66',
+    border: d?'#353432':'#d4d1ca', surface: d?'#222120':'#f7f6f2',
+    green: d?'#34d399':'#059669', red: d?'#f87171':'#dc2626',
+    blue: d?'#60a5fa':'#2563eb', purple: d?'#a78bfa':'#7c3aed',
+    accent: d?'#fbbf24':'#d97706', light: d?'#2a2927':'#edeae5'
+  };
+}
+
+// ── Unit 1: Prime Grid ──
+function diagramPrimeGrid(unitColor) {
+  const c = _svgColors();
+  const nums = [1,2,3,4,5,6,7,8,9,10,11,12];
+  const primes = new Set([2,3,5,7,11]);
+  let cells = '';
+  nums.forEach((n,i) => {
+    const col = i % 6, row = Math.floor(i / 6);
+    const x = 20 + col * 75, y = 12 + row * 52;
+    const isPrime = primes.has(n);
+    cells += `<rect x="${x}" y="${y}" width="65" height="42" rx="8" fill="${isPrime ? (c.blue+'22') : c.light}" stroke="${isPrime ? c.blue : c.border}" stroke-width="${isPrime?2:1}"/>`;
+    cells += `<text x="${x+32}" y="${y+26}" text-anchor="middle" font-size="15" font-weight="${isPrime?'700':'400'}" fill="${isPrime ? c.blue : c.muted}" font-family="Noto Sans KR,sans-serif">${n}</text>`;
+    if (isPrime) cells += `<text x="${x+56}" y="${y+14}" font-size="9" fill="${c.green}" font-weight="700" font-family="Noto Sans KR,sans-serif">P</text>`;
+  });
+  return `<svg viewBox="0 0 470 120" width="100%" xmlns="http://www.w3.org/2000/svg">${cells}
+    <text x="235" y="114" text-anchor="middle" font-size="11" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">P = 소수 (약수가 딱 2개)</text></svg>`;
+}
+
+// ── Unit 1: Division Ladder ──
+function diagramDivLadder(unitColor) {
+  const c = _svgColors();
+  const steps = [{d:2,q:30},{d:2,q:15},{d:3,q:5},{d:5,q:1}];
+  let rows = '', y = 10;
+  rows += `<text x="140" y="${y+16}" text-anchor="middle" font-size="16" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">60</text>`;
+  y += 28;
+  steps.forEach((s,i) => {
+    rows += `<text x="40" y="${y+16}" text-anchor="middle" font-size="14" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">${s.d}</text>`;
+    rows += `<line x1="70" y1="${y-2}" x2="210" y2="${y-2}" stroke="${c.border}" stroke-width="2"/>`;
+    rows += `<text x="140" y="${y+16}" text-anchor="middle" font-size="14" font-weight="600" fill="${c.text}" font-family="Noto Sans KR,sans-serif">${s.q === 1 ? '(끝)' : (i===0?30:s.q)}</text>`;
+    y += 32;
+  });
+  rows += `<text x="300" y="70" text-anchor="start" font-size="13" font-weight="700" fill="${c.green}" font-family="Noto Sans KR,sans-serif">60 = 2² × 3 × 5</text>`;
+  rows += `<text x="300" y="92" text-anchor="start" font-size="11" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">왼쪽의 소수들을 모아서 정리!</text>`;
+  return `<svg viewBox="0 0 460 150" width="100%" xmlns="http://www.w3.org/2000/svg">${rows}</svg>`;
+}
+
+// ── Unit 1: Divisor Grid ──
+function diagramDivisorGrid(unitColor) {
+  const c = _svgColors();
+  let html = '';
+  const header = ['','3⁰=1','3¹=3'];
+  const rows = [['2⁰=1','1','3'],['2¹=2','2','6'],['2²=4','4','12']];
+  let y = 5;
+  header.forEach((h,i) => {
+    const x = 80 + i * 110;
+    html += `<text x="${x}" y="${y+16}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">${h}</text>`;
+  });
+  y += 28;
+  rows.forEach((row,ri) => {
+    row.forEach((cell,ci) => {
+      const x = 25 + ci * 110;
+      if (ci === 0) {
+        html += `<text x="${x+55}" y="${y+18}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">${cell}</text>`;
+      } else {
+        html += `<rect x="${x+20}" y="${y}" width="80" height="28" rx="6" fill="${c.light}" stroke="${c.border}" stroke-width="1"/>`;
+        html += `<text x="${x+60}" y="${y+19}" text-anchor="middle" font-size="14" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">${cell}</text>`;
+      }
+    });
+    y += 34;
+  });
+  html += `<text x="195" y="${y+10}" text-anchor="middle" font-size="11" fill="${c.green}" font-weight="600" font-family="Noto Sans KR,sans-serif">12 = 2² × 3 → 약수 (2+1)(1+1) = 6개</text>`;
+  return `<svg viewBox="0 0 390 ${y+20}" width="100%" xmlns="http://www.w3.org/2000/svg">${html}</svg>`;
+}
+
+// ── Unit 2: Number System (Matryoshka) ──
+function diagramNumberSystem(unitColor) {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 400 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="200" cy="80" rx="190" ry="70" fill="${c.purple+'15'}" stroke="${c.purple}" stroke-width="2" stroke-dasharray="6,3"/>
+    <text x="380" y="24" text-anchor="end" font-size="13" font-weight="700" fill="${c.purple}" font-family="Noto Sans KR,sans-serif">유리수</text>
+    <ellipse cx="180" cy="80" rx="140" ry="50" fill="${c.blue+'15'}" stroke="${c.blue}" stroke-width="2" stroke-dasharray="6,3"/>
+    <text x="310" y="48" text-anchor="end" font-size="12" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">정수</text>
+    <ellipse cx="160" cy="80" rx="80" ry="32" fill="${c.green+'15'}" stroke="${c.green}" stroke-width="2"/>
+    <text x="160" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="${c.green}" font-family="Noto Sans KR,sans-serif">자연수</text>
+    <text x="160" y="92" text-anchor="middle" font-size="11" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">1, 2, 3 …</text>
+    <text x="60" y="80" text-anchor="middle" font-size="11" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">0, -1, -2…</text>
+    <text x="350" y="90" text-anchor="middle" font-size="11" fill="${c.purple}" font-family="Noto Sans KR,sans-serif">½, -⅓…</text>
+  </svg>`;
+}
+
+// ── Unit 2: Absolute Value Number Line ──
+function diagramAbsValue(unitColor) {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 440 100" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="55" x2="420" y2="55" stroke="${c.muted}" stroke-width="2"/>
+    ${[-5,-4,-3,-2,-1,0,1,2,3,4,5].map(i => {
+      const x = 220 + i * 36;
+      return `<line x1="${x}" y1="50" x2="${x}" y2="60" stroke="${c.border}" stroke-width="1.5"/>
+        <text x="${x}" y="75" text-anchor="middle" font-size="11" fill="${i===0?c.text:c.muted}" font-weight="${i===0?'700':'400'}" font-family="Noto Sans KR,sans-serif">${i}</text>`;
+    }).join('')}
+    <circle cx="${220-3*36}" cy="55" r="7" fill="${c.red}"/><text x="${220-3*36}" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">-3</text>
+    <circle cx="${220+3*36}" cy="55" r="7" fill="${c.blue}"/><text x="${220+3*36}" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">+3</text>
+    <path d="M${220-3*36} 30 Q${220} 10 ${220+3*36} 30" fill="none" stroke="${c.accent}" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="220" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="${c.accent}" font-family="Noto Sans KR,sans-serif">거리 = 3 = 거리</text>
+  </svg>`;
+}
+
+// ── Unit 2: Sign Multiplication Table ──
+function diagramSignTable(unitColor) {
+  const c = _svgColors();
+  const data = [['×','(+)','(-)'],['(+)','+','-'],['(-)','-','+']];
+  let html = '';
+  data.forEach((row,ri) => {
+    row.forEach((cell,ci) => {
+      const x = 100 + ci * 90, y = 10 + ri * 40;
+      const isHeader = ri === 0 || ci === 0;
+      const isPositive = cell === '+';
+      const isNegative = cell === '-';
+      const bg = isHeader ? c.light : (isPositive ? (c.green+'22') : (isNegative ? (c.red+'22') : c.surface));
+      const fg = isHeader ? c.text : (isPositive ? c.green : (isNegative ? c.red : c.text));
+      html += `<rect x="${x}" y="${y}" width="80" height="32" rx="6" fill="${bg}" stroke="${c.border}" stroke-width="1"/>`;
+      html += `<text x="${x+40}" y="${y+22}" text-anchor="middle" font-size="${isHeader?'13':'16'}" font-weight="700" fill="${fg}" font-family="Noto Sans KR,sans-serif">${cell}</text>`;
+    });
+  });
+  html += `<text x="235" y="142" text-anchor="middle" font-size="11" fill="${c.accent}" font-weight="600" font-family="Noto Sans KR,sans-serif">같은 부호 → +  /  다른 부호 → -</text>`;
+  return `<svg viewBox="0 0 470 155" width="100%" xmlns="http://www.w3.org/2000/svg">${html}</svg>`;
+}
+
+// ── Unit 3: Expression Labels ──
+function diagramExprLabels(unitColor) {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 400 110" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <text x="200" y="45" text-anchor="middle" font-size="28" font-weight="900" fill="${c.text}" font-family="Noto Serif KR,serif">3x + 5</text>
+    <rect x="110" y="55" width="68" height="24" rx="6" fill="${c.red+'22'}" stroke="${c.red}" stroke-width="1.5"/>
+    <text x="144" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">변수항 3x</text>
+    <line x1="144" y1="50" x2="144" y2="55" stroke="${c.red}" stroke-width="1.5"/>
+    <rect x="222" y="55" width="68" height="24" rx="6" fill="${c.blue+'22'}" stroke="${c.blue}" stroke-width="1.5"/>
+    <text x="256" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">상수항 5</text>
+    <line x1="256" y1="50" x2="256" y2="55" stroke="${c.blue}" stroke-width="1.5"/>
+    <rect x="95" y="84" width="55" height="20" rx="4" fill="${c.accent+'22'}"/>
+    <text x="122" y="98" text-anchor="middle" font-size="10" font-weight="600" fill="${c.accent}" font-family="Noto Sans KR,sans-serif">계수 = 3</text>
+  </svg>`;
+}
+
+// ── Unit 3: Transpose Arrows ──
+function diagramTranspose(unitColor) {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 440 100" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <text x="50" y="35" font-size="20" font-weight="700" fill="${c.text}" font-family="Noto Serif KR,serif">x + 3</text>
+    <text x="185" y="35" font-size="20" font-weight="700" fill="${c.text}" font-family="Noto Serif KR,serif">=</text>
+    <text x="225" y="35" font-size="20" font-weight="700" fill="${c.text}" font-family="Noto Serif KR,serif">7</text>
+    <path d="M105 42 C130 70 190 70 215 42" fill="none" stroke="${c.red}" stroke-width="2.5" marker-end="url(#arrowR)"/>
+    <text x="160" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">부호 반전!</text>
+    <text x="50" y="98" font-size="18" font-weight="700" fill="${c.green}" font-family="Noto Serif KR,serif">x = 7 - 3 = 4</text>
+    <defs><marker id="arrowR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0,0 8,4 0,8" fill="${c.red}"/></marker></defs>
+  </svg>`;
+}
+
+// ── Unit 3: Balance Diagram (static) ──
+function diagramBalance(unitColor) {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 400 130" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <rect x="195" y="85" width="10" height="35" rx="3" fill="${c.border}"/>
+    <rect x="160" y="118" width="80" height="8" rx="4" fill="${c.border}"/>
+    <line x1="60" y1="65" x2="340" y2="65" stroke="${c.green}" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="200" cy="65" r="7" fill="${c.border}" stroke="${c.muted}" stroke-width="2"/>
+    <ellipse cx="90" cy="90" rx="50" ry="12" fill="${c.light}" stroke="${c.border}" stroke-width="1.5"/>
+    <line x1="90" y1="65" x2="90" y2="80" stroke="${c.border}" stroke-width="2"/>
+    <text x="90" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">a + c</text>
+    <ellipse cx="310" cy="90" rx="50" ry="12" fill="${c.light}" stroke="${c.border}" stroke-width="1.5"/>
+    <line x1="310" y1="65" x2="310" y2="80" stroke="${c.border}" stroke-width="2"/>
+    <text x="310" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">b + c</text>
+    <text x="200" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="${c.green}" font-family="Noto Sans KR,sans-serif">a = b 이면 a + c = b + c</text>
+    <text x="200" y="42" text-anchor="middle" font-size="11" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">양쪽에 같은 걸 해도 균형 유지!</text>
+  </svg>`;
+}
+
+// ── Unit 4: Quadrant Map ──
+function diagramQuadrants(unitColor) {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 320 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <rect x="165" y="10" width="145" height="110" rx="8" fill="${c.green+'18'}"/>
+    <rect x="10" y="10" width="145" height="110" rx="8" fill="${c.blue+'18'}"/>
+    <rect x="10" y="130" width="145" height="110" rx="8" fill="${c.purple+'18'}"/>
+    <rect x="165" y="130" width="145" height="110" rx="8" fill="${c.accent+'18'}"/>
+    <line x1="160" y1="5" x2="160" y2="245" stroke="${c.text}" stroke-width="2"/>
+    <line x1="5" y1="125" x2="315" y2="125" stroke="${c.text}" stroke-width="2"/>
+    <text x="237" y="55" text-anchor="middle" font-size="16" font-weight="900" fill="${c.green}" font-family="Noto Sans KR,sans-serif">1사분면</text>
+    <text x="237" y="75" text-anchor="middle" font-size="12" fill="${c.green}" font-family="Noto Sans KR,sans-serif">(+, +)</text>
+    <text x="82" y="55" text-anchor="middle" font-size="16" font-weight="900" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">2사분면</text>
+    <text x="82" y="75" text-anchor="middle" font-size="12" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">(-, +)</text>
+    <text x="82" y="175" text-anchor="middle" font-size="16" font-weight="900" fill="${c.purple}" font-family="Noto Sans KR,sans-serif">3사분면</text>
+    <text x="82" y="195" text-anchor="middle" font-size="12" fill="${c.purple}" font-family="Noto Sans KR,sans-serif">(-, -)</text>
+    <text x="237" y="175" text-anchor="middle" font-size="16" font-weight="900" fill="${c.accent}" font-family="Noto Sans KR,sans-serif">4사분면</text>
+    <text x="237" y="195" text-anchor="middle" font-size="12" fill="${c.accent}" font-family="Noto Sans KR,sans-serif">(+, -)</text>
+    <text x="305" y="122" font-size="13" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">x</text>
+    <text x="165" y="18" font-size="13" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">y</text>
+    <text x="168" y="140" font-size="11" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">O</text>
+  </svg>`;
+}
+
+// ── Unit 4: Proportional Graph ──
+function diagramProportional(unitColor) {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 340 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <line x1="170" y1="10" x2="170" y2="210" stroke="${c.border}" stroke-width="1.5"/>
+    <line x1="10" y1="110" x2="330" y2="110" stroke="${c.border}" stroke-width="1.5"/>
+    <text x="325" y="105" font-size="12" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">x</text>
+    <text x="175" y="18" font-size="12" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">y</text>
+    <line x1="30" y1="180" x2="310" y2="40" stroke="${c.green}" stroke-width="2.5"/>
+    <text x="290" y="35" font-size="12" font-weight="700" fill="${c.green}" font-family="Noto Sans KR,sans-serif">y=2x</text>
+    <line x1="30" y1="40" x2="310" y2="180" stroke="${c.red}" stroke-width="2.5"/>
+    <text x="290" y="195" font-size="12" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">y=-2x</text>
+    <circle cx="170" cy="110" r="4" fill="${c.text}"/>
+    <text x="158" y="126" font-size="11" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">O</text>
+    <text x="170" y="210" text-anchor="middle" font-size="10" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">a &gt; 0 → 우상향 / a &lt; 0 → 우하향</text>
+  </svg>`;
+}
+
+// ── Unit 4: Inverse Proportion ──
+function diagramInverseProp(unitColor) {
+  const c = _svgColors();
+  let curve1 = '', curve2 = '';
+  for (let px = 20; px <= 320; px += 2) {
+    const x = (px - 170) / 30;
+    if (Math.abs(x) < 0.25) continue;
+    const y = 3 / x;
+    const py = 110 - y * 30;
+    if (py < 10 || py > 210) continue;
+    curve1 += (curve1 === '' ? 'M' : 'L') + `${px},${py}`;
+  }
+  return `<svg viewBox="0 0 340 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <line x1="170" y1="10" x2="170" y2="210" stroke="${c.border}" stroke-width="1.5"/>
+    <line x1="10" y1="110" x2="330" y2="110" stroke="${c.border}" stroke-width="1.5"/>
+    <text x="325" y="105" font-size="12" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">x</text>
+    <text x="175" y="18" font-size="12" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">y</text>
+    <path d="${curve1}" fill="none" stroke="${c.green}" stroke-width="2.5"/>
+    <text x="280" y="60" font-size="12" font-weight="700" fill="${c.green}" font-family="Noto Sans KR,sans-serif">y=3/x</text>
+    <circle cx="170" cy="110" r="4" fill="${c.text}"/>
+    <text x="158" y="126" font-size="11" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">O</text>
+    <text x="170" y="210" text-anchor="middle" font-size="10" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">x가 커지면 y는 줄어든다 (쌍곡선)</text>
+  </svg>`;
+}
+
+// ── Problem-specific SVG diagrams ──
+function diagramProbU1P1() {
+  const c = _svgColors();
+  const nums = [1,2,3,4,5,6,7,8,9];
+  const divCounts = [1,2,2,3,2,4,2,4,3];
+  const primes = [2,3,5,7];
+  let cells = '';
+  nums.forEach((n,i) => {
+    const x = (i%3)*100+30, y = Math.floor(i/3)*56+30;
+    const isPrime = primes.includes(n);
+    cells += `<rect x="${x}" y="${y}" width="80" height="40" rx="8" fill="${isPrime?c.blue+'22':c.surface}" stroke="${isPrime?c.blue:c.border}" stroke-width="${isPrime?2.5:1}"/>`;
+    cells += `<text x="${x+20}" y="${y+26}" font-size="15" font-weight="700" fill="${isPrime?c.blue:c.text}" font-family="Noto Sans KR,sans-serif">${n}</text>`;
+    cells += `<text x="${x+50}" y="${y+26}" font-size="10" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">약수${divCounts[i]}개</text>`;
+  });
+  return `<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">
+    <text x="170" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">1~9 약수 개수 (소수=약수 2개, 강조 표시)</text>
+    ${cells}
+    <text x="170" y="205" text-anchor="middle" font-size="10" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">약수가 딱 2개인 수 = 소수!</text>
+  </svg>`;
+}
+
+function diagramProbU1P2() {
+  const c = _svgColors();
+  const steps = [{val:48,div:2},{val:24,div:2},{val:12,div:2},{val:6,div:2},{val:3,div:''}];
+  let rects = '';
+  steps.forEach((s,i) => {
+    const y = i*42+30;
+    rects += `<rect x="100" y="${y}" width="60" height="30" rx="6" fill="${s.div?c.surface:c.blue+'22'}" stroke="${s.div?c.border:c.blue}" stroke-width="${s.div?1:2}"/>`;
+    rects += `<text x="130" y="${y+20}" text-anchor="middle" font-size="14" font-weight="700" fill="${s.div?c.text:c.blue}" font-family="Noto Sans KR,sans-serif">${s.val}</text>`;
+    if (s.div) {
+      rects += `<text x="80" y="${y+20}" text-anchor="middle" font-size="12" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">÷${s.div}</text>`;
+      rects += `<line x1="130" y1="${y+30}" x2="130" y2="${y+42}" stroke="${c.muted}" stroke-width="1.5" marker-end="none"/>`;
+      rects += `<polygon points="126,${y+40} 134,${y+40} 130,${y+44}" fill="${c.muted}"/>`;
+    }
+  });
+  return `<svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+    <text x="130" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">48 나눗셈 사다리</text>
+    ${rects}
+    <text x="130" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">결과: 2⁴ × 3</text>
+  </svg>`;
+}
+
+function diagramProbU1P3() {
+  const c = _svgColors();
+  let cells = '';
+  const pows2 = ['2⁰','2¹','2²','2³'];
+  const pows3 = ['3⁰','3¹','3²'];
+  // Header row
+  cells += `<rect x="0" y="0" width="60" height="32" rx="4" fill="${c.blue}22"/>`;
+  cells += `<text x="30" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">×</text>`;
+  pows2.forEach((p,i) => {
+    cells += `<rect x="${(i+1)*60}" y="0" width="60" height="32" rx="4" fill="${c.blue}22"/>`;
+    cells += `<text x="${(i+1)*60+30}" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">${p}</text>`;
+  });
+  // Data rows
+  const vals = [[1,2,4,8],[3,6,12,24],[9,18,36,72]];
+  pows3.forEach((p,ri) => {
+    const y = (ri+1)*32;
+    cells += `<rect x="0" y="${y}" width="60" height="32" rx="4" fill="${c.blue}22"/>`;
+    cells += `<text x="30" y="${y+21}" text-anchor="middle" font-size="11" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">${p}</text>`;
+    vals[ri].forEach((v,ci) => {
+      const isDiv = v <= 72 && 72 % v === 0;
+      cells += `<rect x="${(ci+1)*60}" y="${y}" width="60" height="32" rx="4" fill="${isDiv?c.green+'22':c.surface}" stroke="${c.border}" stroke-width="0.5"/>`;
+      cells += `<text x="${(ci+1)*60+30}" y="${y+21}" text-anchor="middle" font-size="12" font-weight="${isDiv?'700':'400'}" fill="${isDiv?c.green:c.muted}" font-family="Noto Sans KR,sans-serif">${v}</text>`;
+    });
+  });
+  return `<svg viewBox="0 0 300 148" xmlns="http://www.w3.org/2000/svg">
+    <text x="150" y="-5" text-anchor="middle" font-size="10" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">2³×3² = 72의 약수 격자 (4×3=12개)</text>
+    <g transform="translate(0,12)">${cells}</g>
+  </svg>`;
+}
+
+function diagramProbU2P1() {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 340 100" xmlns="http://www.w3.org/2000/svg">
+    <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="${c.purple}" font-family="Noto Sans KR,sans-serif">수직선: |−8| + |+3|</text>
+    <line x1="20" y1="50" x2="320" y2="50" stroke="${c.border}" stroke-width="2"/>
+    ${[-8,-6,-4,-2,0,2,4].map(n => {
+      const x = 170 + n*18;
+      return `<line x1="${x}" y1="46" x2="${x}" y2="54" stroke="${c.muted}" stroke-width="1.5"/>
+      <text x="${x}" y="66" text-anchor="middle" font-size="9" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">${n}</text>`;
+    }).join('')}
+    <circle cx="${170-8*18}" cy="50" r="5" fill="${c.red}"/>
+    <text x="${170-8*18}" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">−8</text>
+    <line x1="${170-8*18}" y1="76" x2="170" y2="76" stroke="${c.red}" stroke-width="2" stroke-dasharray="4"/>
+    <text x="${170-4*18}" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">거리 8</text>
+    <circle cx="${170+3*18}" cy="50" r="5" fill="${c.purple}"/>
+    <text x="${170+3*18}" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="${c.purple}" font-family="Noto Sans KR,sans-serif">+3</text>
+    <line x1="170" y1="82" x2="${170+3*18}" y2="82" stroke="${c.purple}" stroke-width="2" stroke-dasharray="4"/>
+    <text x="${170+1.5*18}" y="95" text-anchor="middle" font-size="9" font-weight="700" fill="${c.purple}" font-family="Noto Sans KR,sans-serif">거리 3</text>
+    <circle cx="170" cy="50" r="4" fill="${c.text}"/>
+  </svg>`;
+}
+
+function diagramProbU2P4() {
+  const c = _svgColors();
+  const nums = [-4,-3,-0.5,1,2];
+  return `<svg viewBox="0 0 340 90" xmlns="http://www.w3.org/2000/svg">
+    <text x="170" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="${c.purple}" font-family="Noto Sans KR,sans-serif">수직선에 5개 수 배치</text>
+    <line x1="20" y1="45" x2="320" y2="45" stroke="${c.border}" stroke-width="2"/>
+    <polygon points="318,41 318,49 325,45" fill="${c.border}"/>
+    ${[-4,-3,-2,-1,0,1,2].map(n => {
+      const x = 170 + n*35;
+      return `<line x1="${x}" y1="41" x2="${x}" y2="49" stroke="${c.muted}" stroke-width="1"/>
+      <text x="${x}" y="62" text-anchor="middle" font-size="9" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">${n}</text>`;
+    }).join('')}
+    ${nums.map((n,i) => {
+      const x = 170 + n*35;
+      const colors = [c.red, c.red, c.accent, c.purple, c.purple];
+      return `<circle cx="${x}" cy="45" r="5" fill="${colors[i]}"/>
+      <text x="${x}" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="${colors[i]}" font-family="Noto Sans KR,sans-serif">${i+1}번째</text>`;
+    }).join('')}
+  </svg>`;
+}
+
+function diagramProbU3P3() {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+    <text x="150" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">분배법칙: 3(x − 2)</text>
+    <rect x="80" y="28" width="30" height="30" rx="6" fill="${c.red}22" stroke="${c.red}" stroke-width="2"/>
+    <text x="95" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">3</text>
+    <text x="120" y="48" text-anchor="middle" font-size="16" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">×</text>
+    <text x="135" y="48" text-anchor="middle" font-size="14" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">(</text>
+    <rect x="142" y="28" width="30" height="30" rx="6" fill="${c.accent}22" stroke="${c.accent}" stroke-width="1.5"/>
+    <text x="157" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="${c.accent}" font-family="Noto Sans KR,sans-serif">x</text>
+    <text x="180" y="48" text-anchor="middle" font-size="14" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">−</text>
+    <rect x="190" y="28" width="30" height="30" rx="6" fill="${c.blue}22" stroke="${c.blue}" stroke-width="1.5"/>
+    <text x="205" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">2</text>
+    <text x="228" y="48" text-anchor="middle" font-size="14" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">)</text>
+    <path d="M 108,58 C 108,72 157,72 157,62" fill="none" stroke="${c.red}" stroke-width="1.5" stroke-dasharray="3"/>
+    <text x="133" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="${c.red}" font-family="Noto Sans KR,sans-serif">3×x = 3x</text>
+    <path d="M 108,58 C 108,85 205,85 205,62" fill="none" stroke="${c.red}" stroke-width="1.5" stroke-dasharray="3"/>
+    <text x="160" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="${c.blue}" font-family="Noto Sans KR,sans-serif">3×(−2) = −6</text>
+  </svg>`;
+}
+
+function diagramProbU3P4() {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
+    <text x="160" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">문장 → 식 변환</text>
+    <rect x="10" y="28" width="140" height="28" rx="8" fill="${c.accent}22" stroke="${c.accent}" stroke-width="1.5"/>
+    <text x="80" y="47" text-anchor="middle" font-size="10" font-weight="600" fill="${c.accent}" font-family="Noto Sans KR,sans-serif">어떤 수의 3배에 5를 더한</text>
+    <rect x="170" y="28" width="140" height="28" rx="8" fill="${c.red}22" stroke="${c.red}" stroke-width="1.5"/>
+    <text x="240" y="47" text-anchor="middle" font-size="10" font-weight="600" fill="${c.red}" font-family="Noto Sans KR,sans-serif">2배보다 8이 크다</text>
+    <polygon points="76,58 80,66 84,58" fill="${c.accent}"/>
+    <polygon points="236,58 240,66 244,58" fill="${c.red}"/>
+    <rect x="40" y="70" width="80" height="28" rx="8" fill="${c.accent}44" stroke="${c.accent}" stroke-width="2"/>
+    <text x="80" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="${c.accent}" font-family="Noto Sans KR,sans-serif">3x + 5</text>
+    <text x="155" y="89" text-anchor="middle" font-size="16" font-weight="700" fill="${c.text}" font-family="Noto Sans KR,sans-serif">=</text>
+    <rect x="195" y="70" width="85" height="28" rx="8" fill="${c.red}44" stroke="${c.red}" stroke-width="2"/>
+    <text x="238" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">2x + 8</text>
+  </svg>`;
+}
+
+function diagramProbU4P1() {
+  const c = _svgColors();
+  return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+    <line x1="120" y1="10" x2="120" y2="230" stroke="${c.border}" stroke-width="1.5"/>
+    <line x1="10" y1="120" x2="230" y2="120" stroke="${c.border}" stroke-width="1.5"/>
+    <text x="232" y="118" font-size="10" font-weight="700" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">x</text>
+    <text x="124" y="14" font-size="10" font-weight="700" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">y</text>
+    <text x="170" y="70" text-anchor="middle" font-size="11" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">1사분면(+,+)</text>
+    <text x="65" y="70" text-anchor="middle" font-size="11" fill="${c.green}" font-weight="700" font-family="Noto Sans KR,sans-serif">2사분면(−,+)</text>
+    <text x="65" y="170" text-anchor="middle" font-size="11" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">3사분면(−,−)</text>
+    <text x="170" y="170" text-anchor="middle" font-size="11" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">4사분면(+,−)</text>
+    <circle cx="${120+(-3)*18}" cy="${120-2*18}" r="7" fill="${c.red}"/>
+    <text x="${120+(-3)*18+12}" y="${120-2*18-8}" font-size="11" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">(−3, 2)</text>
+    <line x1="${120+(-3)*18}" y1="120" x2="${120+(-3)*18}" y2="${120-2*18}" stroke="${c.red}" stroke-width="1" stroke-dasharray="4"/>
+    <line x1="120" y1="${120-2*18}" x2="${120+(-3)*18}" y2="${120-2*18}" stroke="${c.red}" stroke-width="1" stroke-dasharray="4"/>
+    <text x="124" y="134" font-size="9" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">O</text>
+  </svg>`;
+}
+
+function diagramProbU4P2() {
+  const c = _svgColors();
+  const pts = [[0,0],[1,3],[2,6],[3,9],[4,12]];
+  const ox=40, oy=170, sx=35, sy=12;
+  let line = '';
+  pts.forEach((p,i) => {
+    if (i > 0) line += `<line x1="${ox+pts[i-1][0]*sx}" y1="${oy-pts[i-1][1]*sy}" x2="${ox+p[0]*sx}" y2="${oy-p[1]*sy}" stroke="${c.green}" stroke-width="2"/>`;
+  });
+  return `<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+    <text x="130" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="${c.green}" font-family="Noto Sans KR,sans-serif">y = 3x 그래프</text>
+    <line x1="${ox}" y1="25" x2="${ox}" y2="${oy+10}" stroke="${c.border}" stroke-width="1.5"/>
+    <line x1="${ox-10}" y1="${oy}" x2="240" y2="${oy}" stroke="${c.border}" stroke-width="1.5"/>
+    <text x="245" y="${oy+4}" font-size="9" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">x</text>
+    <text x="${ox+4}" y="22" font-size="9" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">y</text>
+    ${[1,2,3,4].map(n => `<text x="${ox+n*sx}" y="${oy+14}" text-anchor="middle" font-size="8" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">${n}</text>`).join('')}
+    ${[3,6,9,12].map(n => `<text x="${ox-12}" y="${oy-n*sy+4}" text-anchor="middle" font-size="8" fill="${c.muted}" font-family="Noto Sans KR,sans-serif">${n}</text>`).join('')}
+    ${line}
+    ${pts.map(p => `<circle cx="${ox+p[0]*sx}" cy="${oy-p[1]*sy}" r="3" fill="${p[0]===3?c.red:c.green}"/>`).join('')}
+    <circle cx="${ox+3*sx}" cy="${oy-9*sy}" r="6" fill="none" stroke="${c.red}" stroke-width="2"/>
+    <text x="${ox+3*sx+12}" y="${oy-9*sy+4}" font-size="10" font-weight="700" fill="${c.red}" font-family="Noto Sans KR,sans-serif">(3, 9) ✓</text>
+  </svg>`;
+}
+
+const DIAGRAM_MAP = {
+  diagramPrimeGrid, diagramDivLadder, diagramDivisorGrid,
+  diagramNumberSystem, diagramAbsValue, diagramSignTable,
+  diagramExprLabels, diagramTranspose, diagramBalance,
+  diagramQuadrants, diagramProportional, diagramInverseProp,
+  diagramProbU1P1, diagramProbU1P2, diagramProbU1P3,
+  diagramProbU2P1, diagramProbU2P4,
+  diagramProbU3P3, diagramProbU3P4,
+  diagramProbU4P1, diagramProbU4P2,
+};
+
+// ══════════════════════════════════════════════════════════════
+// 04c-renderers.js — Rendering Helpers for New Sections
+// ══════════════════════════════════════════════════════════════
+
+function renderHookBanner(u) {
+  if (!u.hook) return '';
+  return `<div class="concept-hook">${u.hook}</div>`;
+}
+
+function renderStorySection(u) {
+  if (!u.story) return '';
+  const s = u.story;
+  return `<div class="story-section">
+    <h4>📖 ${s.title}</h4>
+    <p>${s.body}</p>
+    <div class="story-example"><strong>실생활 예시</strong>${s.realExample}</div>
+  </div>`;
+}
+
+function renderConceptCards(u, n) {
+  if (!u.concepts) return '';
+  const color = u.color;
+  return `<div class="concept-cards">${u.concepts.map((con, i) => {
+    const diagramFn = DIAGRAM_MAP[con.diagram];
+    const diagramHTML = diagramFn ? `<div class="concept-diagram">${diagramFn(color)}</div>` : '';
+    return `<div class="concept-card">
+      <div class="concept-card-header"><div class="concept-card-num" style="background:${color}">${i+1}</div><div class="concept-card-title">${con.title}</div></div>
+      <div class="concept-simple">${con.simple}</div>
+      ${diagramHTML}
+      <div class="concept-formal">${con.formal}</div>
+      <div class="concept-tip">${con.tip}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderWorkedExample(u, n) {
+  if (!u.workedExample) return '';
+  const we = u.workedExample;
+  const color = u.color;
+  return `<div class="worked-example-section">
+    <h4>📝 ${we.title}</h4>
+    ${we.steps.map((s, i) => `<div class="worked-step">
+      <div class="worked-step-num" style="background:${color}">${i+1}</div>
+      <div><div class="worked-step-expr">${s.expr}</div><div class="worked-step-note">${s.note}</div></div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// 05-problems.js — Problems, Notes, Resources, Settings
+// ══════════════════════════════════════════════════════════════
+
+const PROBLEMS = {
+  1:[
+    {id:'u1p1',level:'easy',q:'다음 중 소수(Prime Number)는?',choices:['1','4','7','9'],ans:2,
+      hint:{concept:'소수란 약수가 딱 2개인 수야. 1과 자기 자신으로만 나눠져!',approach:'각 보기 숫자의 약수를 하나씩 세어봐. 2개인 놈이 정답!',tip:'1은 약수가 1개뿐이라 소수가 아니야 — 가장 흔한 함정!'},
+      explain:{conceptReview:'소수 = 1보다 크고, 약수가 정확히 2개(1과 자신)인 수. 2, 3, 5, 7, 11…',steps:[{expr:'1의 약수: {1} → 1개',note:'약수가 2개가 아니므로 소수 아님!'},{expr:'4의 약수: {1, 2, 4} → 3개',note:'2로 나눠지니까 합성수'},{expr:'7의 약수: {1, 7} → 2개',note:'딱 2개! 소수 맞아!'},{expr:'9의 약수: {1, 3, 9} → 3개',note:'3으로 나눠지니까 합성수'}],diagram:'diagramProbU1P1',wrongAnalysis:'"1도 소수 아닐까?" → 소수는 반드시 약수가 2개여야 해. 1은 1개뿐!',takeaway:'소수 = 약수 딱 2개!'}},
+    {id:'u1p2',level:'easy',q:'48을 소인수분해한 결과는?',choices:['2² × 3 × 4','2⁴ × 3','2³ × 6','4 × 12'],ans:1,
+      hint:{concept:'소인수분해는 가장 작은 소수(2)부터 나눠가는 거야!',approach:'48을 2로 계속 나눠봐. 안 나눠지면 3으로 넘어가!',tip:'답에 4나 6 같은 합성수가 있으면 그건 아직 완전히 안 쪼갠 거야!'},
+      explain:{conceptReview:'소인수분해 = 소수의 곱으로만 나타내기. 합성수(4, 6, 8…)는 남으면 안 돼!',steps:[{expr:'48 ÷ 2 = 24',note:'2로 나눠진다!'},{expr:'24 ÷ 2 = 12',note:'계속 2로!'},{expr:'12 ÷ 2 = 6',note:'아직 짝수!'},{expr:'6 ÷ 2 = 3',note:'이제 3은 소수 → 끝!'},{expr:'48 = 2⁴ × 3',note:'2가 4번, 3이 1번 = 정답!'}],diagram:'diagramProbU1P2',wrongAnalysis:'2²×3×4에서 4=2²를 더 쪼개야 해! 답에 소수 아닌 수가 있으면 오답',takeaway:'소인수분해 결과엔 소수만 남아야 해!'}},
+    {id:'u1p3',level:'medium',q:'2³ × 3² 의 약수의 개수는?',choices:['6개','8개','10개','12개'],ans:3,
+      hint:{concept:'약수의 개수 = 각 소인수 지수에 1을 더해서 곱하기!',approach:'2³×3²에서 지수는 3과 2. 여기에 각각 1을 더하면?',tip:'지수를 곱하는 게 아니라, (지수+1)을 곱하는 거야!'},
+      explain:{conceptReview:'왜 (지수+1)을 곱할까? 2³의 약수에는 2⁰, 2¹, 2², 2³이 가능 → 0~3까지 4가지 선택지! 3²도 3⁰, 3¹, 3² → 3가지. 조합하면 4×3=12!',steps:[{expr:'2³에서 지수 = 3',note:'선택지: 2⁰, 2¹, 2², 2³ → (3+1)=4가지'},{expr:'3²에서 지수 = 2',note:'선택지: 3⁰, 3¹, 3² → (2+1)=3가지'},{expr:'약수의 개수 = 4 × 3 = 12개',note:'각 선택지를 조합하면 12개!'}],diagram:'diagramProbU1P3',wrongAnalysis:'지수끼리 곱하면 3×2=6 ← 이건 틀려! 반드시 +1 먼저!',takeaway:'(지수+1)의 곱 = 약수 개수'}},
+    {id:'u1p4',level:'hard',q:'A = 2² × 3 × 7, B = 2 × 3² × 5 의 최대공약수는?',choices:['2×3 = 6','2×3×7','2²×3','2×3×5'],ans:0,
+      hint:{concept:'최대공약수(GCD) = 공통 소인수를 찾아서 지수가 작은 쪽을 선택!',approach:'A와 B를 나란히 놓고 공통으로 있는 소인수(2와 3)를 찾아봐',tip:'5와 7은 한쪽에만 있으니 GCD에 포함 안 돼!'},
+      explain:{conceptReview:'GCD 구하기: ① 각각 소인수분해 ② 공통 소인수만 골라 ③ 작은 지수를 선택해서 곱하기',steps:[{expr:'A = 2² × 3¹ × 7¹',note:'A의 소인수: 2, 3, 7'},{expr:'B = 2¹ × 3² × 5¹',note:'B의 소인수: 2, 3, 5'},{expr:'공통 소인수: 2와 3',note:'7과 5는 한쪽에만 → 제외!'},{expr:'2: min(2,1)=1, 3: min(1,2)=1',note:'작은 지수를 선택!'},{expr:'GCD = 2¹ × 3¹ = 6',note:'정답!'}],wrongAnalysis:'2²×3을 고르면? 2의 지수를 2로 했는데, B는 2¹이므로 작은 쪽 1을 골라야 해!',takeaway:'GCD = 공통 소인수의 작은 지수끼리 곱하기'}},
+  ],
+  2:[
+    {id:'u2p1',level:'easy',q:'|−8| + |+3| 의 값은?',choices:['5','11','−5','−11'],ans:1,
+      hint:{concept:'절댓값 |a|은 수직선에서 0까지의 거리야. 거리니까 항상 0 이상!',approach:'|−8|은 0에서 8만큼 떨어져 있어 → 8. |+3|은? 그 두 값을 더해봐!',tip:'절댓값 안의 부호를 벗기면 돼. 음수면 양수로, 양수면 그대로!'},
+      explain:{conceptReview:'절댓값 = 0까지의 거리. |−8|을 구하려면 수직선에서 −8이 0에서 얼마나 멀리 있나 보면 돼 → 8칸!',steps:[{expr:'|−8| = 8',note:'−8은 0에서 왼쪽으로 8칸 → 거리 8'},{expr:'|+3| = 3',note:'+3은 0에서 오른쪽으로 3칸 → 거리 3'},{expr:'8 + 3 = 11',note:'두 거리를 더하면 정답!'}],diagram:'diagramProbU2P1',wrongAnalysis:'|−8+3|=|−5|=5로 계산하면 안 돼! 절댓값을 먼저 각각 구한 후 더하기!',takeaway:'절댓값은 각각 따로 벗기고 → 그다음 계산!'}},
+    {id:'u2p2',level:'easy',q:'(−5) + (−3) = ?',choices:['2','−2','8','−8'],ans:3,
+      hint:{concept:'같은 부호끼리 더하면 → 절댓값을 더하고, 공통 부호를 붙여!',approach:'5와 3을 먼저 더하고(=8), 둘 다 음수니까 결과도 음수!',tip:'엘리베이터로 생각! 지하5층에서 3층 더 내려가면 지하8층!'},
+      explain:{conceptReview:'음수+음수: 둘 다 같은 방향(왼쪽)으로 가니까 거리를 합치고 방향 유지!',steps:[{expr:'절댓값: |−5|=5, |−3|=3',note:'먼저 크기(절댓값)를 구해'},{expr:'5 + 3 = 8',note:'크기를 합치면 8'},{expr:'공통 부호: (−)',note:'둘 다 음수니까 결과도 음수!'},{expr:'답: −8',note:'크기 8 + 음수 부호 = −8'}],wrongAnalysis:'5−3=2로 빼면 안 돼! "더하기"이므로 절댓값을 합침',takeaway:'같은 부호 덧셈 = 크기 합치고 + 공통 부호!'}},
+    {id:'u2p3',level:'medium',q:'(−3) × (−4) ÷ (−2) = ?',choices:['6','−6','12','−12'],ans:1,
+      hint:{concept:'곱셈/나눗셈에서 부호: 같은 부호→양수, 다른 부호→음수!',approach:'앞에서부터 순서대로! (−3)×(−4)를 먼저 계산하고, 그 결과를 (−2)로 나눠',tip:'"적의 적은 아군" — 음수×음수=양수 기억!'},
+      explain:{conceptReview:'부호 규칙: (−)×(−)=(+), (+)÷(−)=(−). 음수가 짝수 개면 양수, 홀수 개면 음수!',steps:[{expr:'(−3) × (−4) = +12',note:'음수×음수 = 양수! 3×4=12'},{expr:'(+12) ÷ (−2) = −6',note:'양수÷음수 = 음수! 12÷2=6'},{expr:'답: −6',note:'음수 3개(홀수) → 최종 음수!'}],wrongAnalysis:'음수가 3개(홀수) → 최종 답은 음수여야 해! +6을 고르면 부호 실수',takeaway:'음수 개수: 짝수→양수, 홀수→음수!'}},
+    {id:'u2p4',level:'hard',q:'−3, +1, −0.5, +2, −4를 작은 순서로 나열할 때 3번째 수는?',choices:['−3','−0.5','+1','+2'],ans:1,
+      hint:{concept:'수직선에서 왼쪽에 있을수록 작은 수야!',approach:'5개 수를 수직선 위에 놓아봐. 가장 왼쪽부터 나열하면 작은 순서!',tip:'음수끼리는 절댓값이 클수록 더 작아! −4가 −3보다 작아'},
+      explain:{conceptReview:'음수는 절댓값이 클수록 0에서 왼쪽으로 멀어져 → 더 작은 수! 양수는 반대.',steps:[{expr:'수직선 배치: ←작은 ... 큰→',note:'왼쪽이 작고, 오른쪽이 크다'},{expr:'−4 (가장 왼쪽)',note:'절댓값 4 → 음수 중 가장 작음'},{expr:'−3 (두 번째)',note:'절댓값 3'},{expr:'−0.5 (세 번째)',note:'0에 가장 가까운 음수!'},{expr:'+1, +2 (네·다섯 번째)',note:'양수는 오른쪽'},{expr:'3번째 = −0.5',note:'정답!'}],diagram:'diagramProbU2P4',wrongAnalysis:'−0.5가 −3보다 크다고? 맞아! −0.5는 0에 더 가까우니까 더 큰 수야',takeaway:'크기 비교는 수직선 위치로! 오른쪽이 크다'}},
+  ],
+  3:[
+    {id:'u3p1',level:'easy',q:'다음 중 일차방정식인 것은?',choices:['x² + 2 = 0','2x + 3 = 7','x + y = 5','x = x'],ans:1,
+      hint:{concept:'일차방정식 조건 3가지: ①등호 있고 ②미지수 1개 ③차수가 1',approach:'각 보기에서 미지수 개수와 차수를 확인해봐',tip:'x²이 있으면 이차, x+y면 미지수 2개, x=x는 항등식!'},
+      explain:{conceptReview:'일차방정식 = 미지수가 1개이고, 그 미지수의 최고 차수가 1인 등식. "일(1)차" = x의 1승까지만!',steps:[{expr:'x² + 2 = 0',note:'x² → 차수 2 → 이차방정식 (탈락!)'},{expr:'2x + 3 = 7 ✓',note:'미지수 x 1개, 차수 1 → 일차방정식!'},{expr:'x + y = 5',note:'미지수 2개(x, y) → 일차방정식 아님'},{expr:'x = x',note:'모든 x에서 성립 → 항등식 (방정식 아님!)'}],wrongAnalysis:'x=x는 모든 x에서 성립하므로 "항등식"이지 방정식이 아니야!',takeaway:'일차방정식 = 미지수 1개 + 차수 1 + 등호'}},
+    {id:'u3p2',level:'easy',q:'5x − 3 = 12 를 풀면?',choices:['x=1','x=2','x=3','x=5'],ans:2,
+      hint:{concept:'방정식 풀기 = x를 한쪽에 모으는 것! 이항할 때 부호 반전!',approach:'5x−3=12에서 −3을 오른쪽으로 이항해봐 (부호 바꿔서!)',tip:'이항 = 등호 넘으면 부호가 뒤바뀌는 마법!'},
+      explain:{conceptReview:'등식의 성질: 양변에 같은 수를 더해도 등호 유지! 5x−3=12 양변에 +3하면 5x=15',steps:[{expr:'5x − 3 = 12',note:'−3을 오른쪽으로 이항!'},{expr:'5x = 12 + 3 = 15',note:'−3이 +3으로 바뀜!'},{expr:'x = 15 ÷ 5 = 3',note:'양변을 5로 나누기'},{expr:'검산: 5(3)−3 = 15−3 = 12 ✓',note:'원래 식에 대입해서 확인!'}],wrongAnalysis:'−3을 이항할 때 +3으로 바꿔야 해! −3 그대로 넘기면 5x=9→x=1.8 오답',takeaway:'이항 = 부호 반전! 항상 검산으로 확인'}},
+    {id:'u3p3',level:'medium',q:'3(x − 2) = x + 4 의 해는?',choices:['x=3','x=4','x=5','x=6'],ans:2,
+      hint:{concept:'괄호 안 분배법칙: a(b+c) = ab+ac. 괄호부터 풀자!',approach:'3(x−2)를 전개하면 3x−6. 이걸 x+4와 같다고 놓고 풀어!',tip:'3×(−2) = −6이야! 부호 실수 조심'},
+      explain:{conceptReview:'분배법칙: 3×(x−2) = 3×x + 3×(−2) = 3x−6. 곱셈은 괄호 안 모든 항에 골고루!',steps:[{expr:'3(x−2) = x+4',note:'분배법칙으로 괄호 풀기!'},{expr:'3x − 6 = x + 4',note:'3×x=3x, 3×(−2)=−6'},{expr:'3x − x = 4 + 6',note:'x는 왼쪽, 숫자는 오른쪽으로 이항'},{expr:'2x = 10',note:'정리하면'},{expr:'x = 5',note:'양변을 2로 나누기'},{expr:'검산: 3(5−2)=9, 5+4=9 ✓',note:'양변 모두 9!'}],diagram:'diagramProbU3P3',wrongAnalysis:'3(x−2)=3x−2로 쓰면 틀려! −2에도 3을 곱해야 해 → 3x−6',takeaway:'괄호 있으면 분배법칙 먼저! 모든 항에 골고루 곱하기'}},
+    {id:'u3p4',level:'hard',q:'어떤 수의 3배에 5를 더하면 그 수의 2배보다 8이 크다. 어떤 수는?',choices:['1','2','3','4'],ans:2,
+      hint:{concept:'문장을 식으로 바꾸는 게 핵심! 모르는 수를 x로 놓아',approach:'"어떤 수의 3배에 5를 더한 것" = 3x+5, "그 수의 2배보다 8 큰 것" = 2x+8',tip:'"~보다 8이 크다" = 2x+8이야, 8−2x가 아니야!'},
+      explain:{conceptReview:'문장제 풀기 순서: ①모르는 수를 x로 놓기 ②문장을 식으로 번역 ③등호로 연결 ④풀기!',steps:[{expr:'어떤 수 = x',note:'모르는 수를 x로 설정'},{expr:'"3배에 5를 더한" → 3x+5',note:'3×x + 5'},{expr:'"2배보다 8 큰" → 2x+8',note:'2×x + 8'},{expr:'3x + 5 = 2x + 8',note:'두 식이 같다!'},{expr:'3x − 2x = 8 − 5',note:'이항 정리'},{expr:'x = 3',note:'정답!'},{expr:'검산: 3(3)+5=14, 2(3)+8=14 ✓',note:'양변 모두 14!'}],diagram:'diagramProbU3P4',wrongAnalysis:'"2배보다 8 크다"를 8−2x로 쓰는 실수! "크다"는 더하기, 2x+8이 맞아',takeaway:'문장제 = 한국어를 수학어로 번역하기!'}},
+  ],
+  4:[
+    {id:'u4p1',level:'easy',q:'점 (−3, 2)는 몇 사분면?',choices:['제1사분면','제2사분면','제3사분면','제4사분면'],ans:1,
+      hint:{concept:'사분면은 x, y 부호 조합으로 결정돼! 1사(+,+) 2사(−,+) 3사(−,−) 4사(+,−)',approach:'(−3, 2)에서 x=−3(음수), y=2(양수). 이 조합은?',tip:'반시계 방향으로 1→2→3→4! 첫 번째(오른쪽위)만 기억하면 나머진 돌면 돼'},
+      explain:{conceptReview:'좌표평면은 x축·y축으로 4구역 나뉨. x가 음수면 왼쪽, y가 양수면 위쪽!',steps:[{expr:'x = −3 → 음수 → 왼쪽',note:'x축 기준 왼쪽에 위치'},{expr:'y = 2 → 양수 → 위쪽',note:'y축 기준 위쪽에 위치'},{expr:'왼쪽 + 위쪽 = 제2사분면',note:'(−,+) 조합 = 2사분면!'}],diagram:'diagramProbU4P1',wrongAnalysis:'(−3,2)와 (2,−3)은 완전 다른 점! 순서 바꾸지 마',takeaway:'x부호로 좌우, y부호로 상하 결정!'}},
+    {id:'u4p2',level:'easy',q:'y = 3x 의 그래프가 지나는 점은?',choices:['(1, 1)','(2, 5)','(3, 9)','(4, 10)'],ans:2,
+      hint:{concept:'y=3x는 x에 숫자를 넣으면 y가 나오는 규칙이야!',approach:'각 보기의 x값을 y=3x에 대입해서 y가 맞는지 확인해봐',tip:'정비례는 항상 원점(0,0)을 지나! x가 2배면 y도 2배'},
+      explain:{conceptReview:'y=3x에서 x에 값을 대입하면 y가 정해져. 이 (x,y) 쌍이 그래프 위의 점이야!',steps:[{expr:'(1, 1): y=3×1=3 ≠ 1 ✗',note:'y가 1이 아니라 3'},{expr:'(2, 5): y=3×2=6 ≠ 5 ✗',note:'y가 5가 아니라 6'},{expr:'(3, 9): y=3×3=9 = 9 ✓',note:'딱 맞아! 정답!'},{expr:'(4, 10): y=3×4=12 ≠ 10 ✗',note:'y가 10이 아니라 12'}],diagram:'diagramProbU4P2',wrongAnalysis:'감으로 고르지 말고 반드시 대입해서 확인! y=3×3=9',takeaway:'그래프 위의 점 = 식에 대입했을 때 등호 성립!'}},
+    {id:'u4p3',level:'medium',q:'y = 12/x 에서 x=3일 때 y는?',choices:['2','3','4','6'],ans:2,
+      hint:{concept:'y=12/x에서 x자리에 3을 넣으면 y가 나와!',approach:'12를 3으로 나눠봐. 그게 y야!',tip:'반비례에서 xy는 항상 일정! x×y = 12인 쌍을 찾아'},
+      explain:{conceptReview:'y=a/x(반비례)에서 핵심은 xy=a(일정)! x가 커지면 y는 줄어들지만 곱은 항상 같아',steps:[{expr:'y = 12/x 에 x=3 대입',note:'x 자리에 3을 넣자'},{expr:'y = 12 ÷ 3 = 4',note:'나눗셈 실행!'},{expr:'검증: 3 × 4 = 12 ✓',note:'x×y=12 맞아!'}],wrongAnalysis:'12÷3=4인데 6을 고르는 경우 — 12/2=6으로 x=2를 대입한 것! x=3을 넣어야 해',takeaway:'반비례 = x에 값 대입 → y=a÷x 계산'}},
+    {id:'u4p4',level:'hard',q:'y=ax에서 x=2, y=−6일 때 a는?',choices:['−3','−2','3','12'],ans:0,
+      hint:{concept:'y=ax에서 a를 구하려면 y÷x를 하면 돼!',approach:'y=−6, x=2를 식에 대입하면 −6=a×2. a를 구해봐!',tip:'a의 부호에 주의! y가 음수이고 x가 양수면 a도 음수'},
+      explain:{conceptReview:'y=ax에서 a는 "비례상수". x가 1일 때 y의 값이 바로 a야! a=y/x로 구할 수 있어',steps:[{expr:'−6 = a × 2',note:'x=2, y=−6을 대입'},{expr:'a = −6 ÷ 2',note:'양변을 2로 나누기'},{expr:'a = −3',note:'(−) ÷ (+) = (−) → 부호 주의!'},{expr:'검증: y = −3×2 = −6 ✓',note:'원래 조건과 일치!'}],wrongAnalysis:'−6÷2=−3인데 부호를 빼먹고 3을 고르면 안 돼! (−)÷(+)=(−)',takeaway:'비례상수 a = y÷x, 부호까지 정확히!'}},
+  ],
+};
+
+const unitColors = {1:'#2563eb',2:'#7c3aed',3:'#dc2626',4:'#059669'};
+
+function renderHintHTML(hint) {
+  if (typeof hint === 'string') return hint;
+  return `<div class="hint-concept">💡 ${hint.concept}</div>
+    <div class="hint-approach">👉 ${hint.approach}</div>
+    <div class="hint-tip">⚡ ${hint.tip}</div>`;
+}
+
+function renderExplainHTML(explain, color) {
+  if (typeof explain === 'string') return explain;
+  let html = `<div class="explain-concept-review">${explain.conceptReview}</div>`;
+  if (explain.steps) {
+    html += `<div class="explain-steps">${explain.steps.map((s,i) => `<div class="explain-step">
+      <div class="explain-step-num" style="background:${color}">${i+1}</div>
+      <div><div class="explain-step-expr">${s.expr}</div><div class="explain-step-note">${s.note}</div></div>
+    </div>`).join('')}</div>`;
+  }
+  if (explain.diagram && DIAGRAM_MAP[explain.diagram]) {
+    html += `<div class="explain-diagram">${DIAGRAM_MAP[explain.diagram]()}</div>`;
+  }
+  if (explain.wrongAnalysis) {
+    html += `<div class="explain-wrong">${explain.wrongAnalysis}</div>`;
+  }
+  if (explain.takeaway) {
+    html += `<div class="explain-takeaway">${explain.takeaway}</div>`;
+  }
+  return html;
+}
+
+function renderProblems(unit) {
+  const container = document.getElementById(`probs-unit-${unit}`);
+  if (!container) return;
+  const probs = PROBLEMS[unit] || [];
+  container.innerHTML = probs.map((p,i) => {
+    const color = unitColors[unit];
+    const levelLabel = p.level==='easy'?'기초':p.level==='medium'?'표준':'응용';
+    const choices = p.choices.map((c,ci) => `<button class="prob-choice" data-prob="${p.id}" data-ci="${ci}" onclick="checkAnswer('${p.id}',${ci},${p.ans})">${c}</button>`).join('');
+    return `<div class="prob-card" id="${p.id}-card">
+      <div class="prob-header"><div class="prob-num" style="background:${color}">${i+1}</div><div style="font-size:.85rem;font-weight:600;flex:1">문제 ${i+1}</div><span class="prob-level ${p.level}">${levelLabel}</span></div>
+      <div class="prob-q">${p.q}</div>
+      <div class="prob-choices" id="${p.id}-choices">${choices}</div>
+      <button class="prob-hint-btn" onclick="this.nextElementSibling.classList.toggle('show')">힌트 보기</button>
+      <div class="prob-hint">${renderHintHTML(p.hint)}</div>
+      <div class="feedback" id="${p.id}-fb"></div>
+      <div class="prob-explanation" id="${p.id}-exp"><h4>풀이 과정</h4>${renderExplainHTML(p.explain, color)}</div>
+    </div>`;
+  }).join('');
+}
+
+function checkAnswer(id, chosen, correct) {
+  if (state.solved.has(id)) return;
+  const choicesEl = document.getElementById(`${id}-choices`);
+  const choices = choicesEl.querySelectorAll('.prob-choice');
+  choices.forEach((c,i) => {
+    if (i === correct) c.classList.add('correct');
+    else if (i === chosen) c.classList.add('wrong');
+    c.classList.add('disabled');
+  });
+  const fb = document.getElementById(`${id}-fb`);
+  fb.classList.add('show');
+  if (chosen === correct) {
+    fb.className = 'feedback show correct-fb'; fb.textContent = '정답입니다! 훌륭해요!';
+    state.solved.add(id); updateProgress(); showToast('정답! +1점');
+  } else {
+    fb.className = 'feedback show wrong-fb'; fb.textContent = '틀렸어요. 풀이를 확인해보세요.';
+    // Find problem data for wrong notes
+    for (const [unit, probs] of Object.entries(PROBLEMS)) {
+      const p = probs.find(pr => pr.id === id);
+      if (p) {
+        state.wrongNotes.push({id:p.id, unit:parseInt(unit), q:p.q, chosen:p.choices[chosen], correct:p.choices[correct], explain:p.explain, color:unitColors[parseInt(unit)]});
+        break;
+      }
+    }
+  }
+  document.getElementById(`${id}-exp`).classList.add('show');
+  unlockCheck();
+}
+
+// ── YouTube & Books Data ──
+const YT_VIDEOS = [
+  {unit:1,label:'소인수분해',title:'[깨봉수학] 소인수분해는 어떻게 하는가?',channel:'인공지능수학 깨봉',desc:'소인수를 "수의 원자"로 비유하며 설명',url:'https://www.youtube.com/watch?v=NR6r_BBQhvg',thumb:'https://img.youtube.com/vi/NR6r_BBQhvg/mqdefault.jpg'},
+  {unit:2,label:'정수와 유리수',title:'[깨봉수학] 분수의 탄생부터 크기 비교까지',channel:'인공지능수학 깨봉',desc:'분수가 왜 탄생했는지부터 시작하는 유리수 개념',url:'https://www.youtube.com/watch?v=8XOxsCVB3aI',thumb:'https://img.youtube.com/vi/8XOxsCVB3aI/mqdefault.jpg'},
+  {unit:0,label:'전체',title:'인공지능수학 깨봉을 소개합니다',channel:'인공지능수학 깨봉',desc:'"핵심을 꿰뚫어라" — 깨봉수학 철학 소개',url:'https://www.youtube.com/watch?v=g5prY3u6SI8',thumb:'https://img.youtube.com/vi/g5prY3u6SI8/mqdefault.jpg'},
+  {unit:1,label:'소인수분해',title:'소인수분해 빠르게 정리 (중1-1)',channel:'카리수샘',desc:'소인수분해 용어와 방법 빠르게 정리',url:'https://www.youtube.com/watch?v=thSlZQit42c',thumb:'https://img.youtube.com/vi/thSlZQit42c/mqdefault.jpg'},
+  {unit:3,label:'문자·방정식',title:'문자와 식 — 일차식의 계산',channel:'쉬운수학일산',desc:'문자와 식의 기초를 완성하는 강의',url:'https://www.youtube.com/watch?v=c6c2Qwxjetg',thumb:'https://img.youtube.com/vi/c6c2Qwxjetg/mqdefault.jpg'},
+  {unit:4,label:'좌표·그래프',title:'좌표평면과 그래프 — 정비례와 반비례',channel:'수학 전문 강의',desc:'정비례·반비례 그래프 시각적 이해',url:'https://www.youtube.com/watch?v=uInNTNFbRUg',thumb:'https://img.youtube.com/vi/uInNTNFbRUg/mqdefault.jpg'},
+];
+
+const BOOKS = [
+  {step:'STEP 1',name:'수매씽 개념연산',pub:'동아출판',desc:'도식형 개념 + 연산 반복'},
+  {step:'STEP 2',name:'풍산자 반복수학',pub:'지학사',desc:'유사 문제 반복 훈련'},
+  {step:'STEP 2',name:'개념원리',pub:'이룸이앤비',desc:'개념 설명 충실'},
+  {step:'STEP 3',name:'쎈수학',pub:'좋은책신사고',desc:'A·B단계 내신 대비'},
+  {step:'STEP 3',name:'RPM',pub:'이룸이앤비',desc:'유형별 심화 문제'},
+];
+
+function renderNotes() {
+  const el = document.getElementById('page-notes');
+  if (state.wrongNotes.length === 0) {
+    el.innerHTML = `<div class="notes-empty"><div class="notes-empty-icon">🎉</div><h3>아직 틀린 문제가 없어요!</h3><p style="color:var(--color-text-muted);margin-top:8px">문제를 풀다 틀리면 여기에 자동으로 저장됩니다.</p></div>`;
+    return;
+  }
+  const cards = state.wrongNotes.map((n,i) => {
+    const explainHTML = typeof n.explain === 'string' ? n.explain : renderExplainHTML(n.explain, n.color || 'var(--color-primary)');
+    return `<div class="note-card">
+    <div class="note-q">${n.q}</div>
+    <div class="note-detail">내 답: <span style="color:var(--color-error);font-weight:600">${n.chosen}</span> → 정답: <span style="color:var(--color-success);font-weight:600">${n.correct}</span></div>
+    <div class="prob-explanation show" style="margin-top:8px"><h4>풀이 과정</h4>${explainHTML}</div>
+    <div class="note-actions" style="margin-top:8px">
+      <button class="btn btn-primary btn-sm" onclick="navigate('unit${n.unit}')">다시 풀기</button>
+      <button class="btn btn-ghost btn-sm" onclick="state.wrongNotes.splice(${i},1);renderNotes();">삭제</button>
+    </div>
+  </div>`;
+  }).join('');
+  el.innerHTML = `<div class="section-header"><h3 class="section-title">틀린 문제 ${state.wrongNotes.length}개</h3>
+    <button class="btn btn-ghost btn-sm" onclick="state.wrongNotes=[];renderNotes();">전체 삭제</button></div>${cards}`;
+}
+
+function renderResources() {
+  const el = document.getElementById('page-resources');
+  const ytCards = YT_VIDEOS.map(v => {
+    const uColors = {0:'var(--color-primary)',1:'var(--color-unit1)',2:'var(--color-unit2)',3:'var(--color-unit3)',4:'var(--color-unit4)'};
+    const uBg = {0:'var(--color-primary-light)',1:'var(--color-unit1-light)',2:'var(--color-unit2-light)',3:'var(--color-unit3-light)',4:'var(--color-unit4-light)'};
+    return `<div class="yt-card" onclick="window.open('${v.url}','_blank')">
+      <div class="yt-thumb"><img src="${v.thumb}" alt="${v.title}" loading="lazy" onerror="this.style.display='none'"><div class="yt-play-icon"><svg width="32" height="32" viewBox="0 0 54 54" fill="none"><circle cx="27" cy="27" r="27" fill="rgba(220,38,38,0.9)"/><polygon points="21,17 21,37 39,27" fill="white"/></svg></div></div>
+      <div class="yt-info"><div class="yt-channel">${v.channel}</div><div class="yt-title">${v.title}</div><div class="yt-desc">${v.desc}</div><span class="yt-unit-badge" style="background:${uBg[v.unit]};color:${uColors[v.unit]}">${v.label}</span></div>
+    </div>`;
+  }).join('');
+
+  const bookCards = BOOKS.map(b => `<div class="book-card"><span class="book-step">${b.step}</span><div class="book-info"><div class="book-name">${b.name}</div><div class="book-meta">${b.pub} · ${b.desc}</div></div></div>`).join('');
+
+  el.innerHTML = `
+    <div class="resource-section"><h3>추천 유튜브 영상</h3><div class="yt-grid">${ytCards}</div></div>
+    <div class="resource-section"><h3>추천 교재</h3>${bookCards}</div>
+    <div class="resource-section"><h3>12주 학습 로드맵</h3>
+      <table class="roadmap-table"><thead><tr><th>주차</th><th>내용</th><th>목표</th></tr></thead><tbody>
+        <tr><td>1~2주</td><td>소인수분해 개념 + 기본 문제</td><td>소수 판별, 약수 개수</td></tr>
+        <tr><td>3~4주</td><td>GCD·LCM + 심화</td><td>최대공약수·최소공배수</td></tr>
+        <tr><td>5~6주</td><td>정수와 유리수 + 사칙연산</td><td>음수 계산, 절댓값</td></tr>
+        <tr><td>7~8주</td><td>문자와 식 + 일차방정식</td><td>항·계수, 방정식 풀기</td></tr>
+        <tr><td>9~10주</td><td>일차방정식 활용 + 심화</td><td>문장제, 활용 문제</td></tr>
+        <tr><td>11~12주</td><td>좌표평면 + 정비례·반비례</td><td>사분면, 그래프</td></tr>
+      </tbody></table></div>
+    <div class="resource-section"><h3>하루 학습 루틴 (40분)</h3>
+      <div class="routine-card">
+        <div class="routine-item"><div class="routine-num">1</div><div class="routine-text">개념 이해 — 데모 실행 + 개념 읽기</div><div class="routine-time">10분</div></div>
+        <div class="routine-item"><div class="routine-num">2</div><div class="routine-text">영상 시청 — 추천 유튜브 1편</div><div class="routine-time">10분</div></div>
+        <div class="routine-item"><div class="routine-num">3</div><div class="routine-text">문제 풀기 — 기초 → 표준 → 응용</div><div class="routine-time">15분</div></div>
+        <div class="routine-item"><div class="routine-num">4</div><div class="routine-text">오답 복습 — 틀린 문제 다시 보기</div><div class="routine-time">5분</div></div>
+      </div></div>`;
+}
+
+function renderSettings() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const el = document.getElementById('page-settings');
+  el.innerHTML = `
+    <div class="setting-group"><div class="setting-group-title">화면</div>
+      <div class="setting-item" onclick="toggleTheme();renderSettings()"><div><div class="setting-label">다크 모드</div><div class="setting-desc">어두운 화면으로 전환</div></div><div class="toggle ${isDark?'on':''}"></div></div>
+    </div>
+    <div class="setting-group"><div class="setting-group-title">학습</div>
+      <div class="setting-item" onclick="navigate('resources')"><div><div class="setting-label">학습 자료</div><div class="setting-desc">유튜브, 교재, 로드맵</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+      <div class="setting-item" onclick="showModal('<h3 style=\\'margin-bottom:12px\\'>진도 초기화</h3><p style=\\'margin-bottom:16px;color:var(--color-text-muted)\\'>모든 풀이 기록과 오답노트가 삭제됩니다.</p><div style=\\'display:flex;gap:8px\\'><button class=\\'btn btn-danger\\' onclick=\\'state.solved.clear();state.wrongNotes=[];state.unlockedUnits=[true,true,true,true];closeModal();navigate(\"home\");showToast(\"초기화 완료\")\\'>초기화</button><button class=\\'btn btn-ghost\\' onclick=\\'closeModal()\\'>취소</button></div>')"><div><div class="setting-label">진도 초기화</div><div class="setting-desc">모든 학습 기록 삭제</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error)" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+    </div>
+    <div class="app-info"><p><strong>깨봉수학 중1</strong> — 세범이의 수학 완전정복</p><p>깨봉수학 철학 기반 인터랙티브 학습</p><p style="margin-top:8px">v1.0</p></div>`;
+}
+
+// ── 초기화 ──
+navigate(location.hash.slice(1) || 'home');
+</script>
+</body>
+</html>

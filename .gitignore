@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+.env
+npm-debug.log*
+.databricks/
+Archive.zip
+backup/
+design/
+*.md
+.claude/
+.mcp.json
+
+# Databricks app files
+app.js
+app.yaml
+package.json
+package-lock.json
