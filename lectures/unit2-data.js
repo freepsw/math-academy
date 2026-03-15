@@ -100,4 +100,72 @@ UNIT_DATA[2] = {
     {id:'fractions',title:'분수와 부호',icon:'🍕',fromConcept:5,toConcept:5},
     {id:'summary',title:'정리·연습',icon:'✏️',fromConcept:6,toConcept:6}
   ],
+  reference:{
+    title:'꼬마 거북이와 함께 배우는 마법의 반대로 버튼 놀이',
+    subtitle:'거북이와 함께 배우는 쉽고 재미있는 곱셈 원리!',
+    tag:'알고 있었나요?',
+    sections:[
+      {
+        type:'warmUp',
+        title:'준비 운동',
+        icon:'🏃',
+        iconBg:'rgba(37,99,235,.1)',
+        desc:'우리 거북이는 어디로 갈까요? 버튼 색깔을 기억해요!',
+        cards:[
+          {num:'+5',label:'앞으로 (+)',direction:'forward',emoji:'<span class="ref-flip-x">🐢</span> ➡️'},
+          {num:'-5',label:'뒤로 (-)',direction:'backward',emoji:'⬅️ 🐢'}
+        ]
+      },
+      {
+        type:'multiplication',
+        title:'곱하기는 \'반복하기\'',
+        icon:'🔑',
+        iconBg:'rgba(234,179,8,.1)',
+        desc:'',
+        cases:[
+          {
+            expr:'2 × (+3) = <span style="color:#2563eb">+6</span>',
+            badge:'앞으로',badgeClass:'forward',
+            trackDir:'right',trackColor:'blue',
+            turtleFlip:true,
+            dirLabel:'진행 방향: 앞으로',
+            quote:'"앞으로 3칸씩 2번!"'
+          },
+          {
+            expr:'2 × (-3) = <span style="color:#dc2626">-6</span>',
+            badge:'뒤로',badgeClass:'backward',
+            trackDir:'left',trackColor:'red',
+            turtleFlip:false,
+            dirLabel:'진행 방향: 뒤로',
+            quote:'"뒤로 3칸씩 2번!"'
+          }
+        ]
+      },
+      {
+        type:'magicButton',
+        title:'마법의 \'반대로\' 버튼',
+        icon:'✨',
+        iconBg:'rgba(124,58,237,.1)',
+        text:'마이너스(-)는 <br><strong>\'반대로\'</strong> 버튼이에요.'
+      },
+      {
+        type:'bossStage',
+        title:'대망의 보스몹 Stage',
+        icon:'🏅',
+        iconBg:'rgba(234,88,12,.1)',
+        subtitle:'"(-2) × (-3)" 마법 풀이!',
+        steps:[
+          {num:1,numClass:'step1',bodyClass:'',label:'(-3) : 먼저 뒤를 봐요!',emoji:'⬅️🐢',badge:'뒤쪽 방향',badgeClass:'red'},
+          {num:2,numClass:'step2',bodyClass:'highlight',label:'(-2)의 \'-\' : "반대로!"',emoji:'<span style="opacity:.3">⬅️🐢</span> <span style="color:#dc2626;font-weight:900;font-size:1.1rem">↻</span> <span class="ref-flip-x">🐢➡️</span>',badge:'고개 휙!',badgeClass:'white-on-red'},
+          {num:3,numClass:'step3',bodyClass:'result',label:'결과 : 이제 앞으로 슈웅~!',emoji:'<span class="ref-flip-x">🐢🚀</span>',quote:'앞으로 3칸씩 2번!'}
+        ],
+        keyMessage:{
+          tag:'꼭 기억해요!',
+          sub:'반대의 반대는 원래대로!',
+          main:'마이너스(-) × 마이너스(-) = <br><span class="yellow">플러스(+)</span>',
+          result:'(-2) × (-3) = <span class="yellow">+6</span>'
+        }
+      }
+    ]
+  },
 };

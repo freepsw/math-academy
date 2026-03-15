@@ -211,6 +211,117 @@ function renderSingleConceptCard(con, i, color) {
   </div>`;
 }
 
+// ── Reference Section Renderer ──
+function renderReference(u) {
+  const ref = u.reference;
+  if (!ref) return '';
+  let html = '<div class="reference-section">';
+
+  // Header
+  html += `<div class="ref-header">
+    <span class="ref-header-tag">${ref.tag}</span>
+    <h3>${ref.title}</h3>
+    <p>${ref.subtitle}</p>
+  </div>`;
+
+  ref.sections.forEach(sec => {
+    if (sec.type === 'warmUp') {
+      html += `<div class="ref-card">
+        <div class="ref-card-title">
+          <span class="ref-card-title-icon" style="background:${sec.iconBg}">${sec.icon}</span>
+          ${sec.title}
+        </div>
+        <p class="ref-card-desc">${sec.desc}</p>
+        <div class="ref-warmup-grid">
+          ${sec.cards.map(c => `<div class="ref-warmup-card ${c.direction}">
+            <div class="ref-warmup-num ${c.direction === 'forward' ? 'positive' : 'negative'}">${c.num}</div>
+            <div class="ref-warmup-label ${c.direction === 'forward' ? 'positive' : 'negative'}">${c.label}</div>
+            <div class="ref-warmup-emoji">${c.emoji}</div>
+          </div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    if (sec.type === 'multiplication') {
+      html += `<div class="ref-card">
+        <div class="ref-card-title">
+          <span class="ref-card-title-icon" style="background:${sec.iconBg}">${sec.icon}</span>
+          ${sec.title}
+        </div>
+        ${sec.cases.map(c => {
+          const isRight = c.trackDir === 'right';
+          return `<div class="ref-case-card">
+            <div class="ref-case-header">
+              <span class="ref-case-expr">${c.expr}</span>
+              <span class="ref-case-badge ${c.badgeClass}">${c.badge}</span>
+            </div>
+            <div class="ref-number-track">
+              <div class="ref-track-line"></div>
+              <div class="ref-track-center">🏠</div>
+              <div class="ref-track-path ${c.trackDir} ${c.trackColor}"></div>
+              <div class="ref-track-turtle ${c.trackDir} ref-bounce">${c.turtleFlip ? '<span class="ref-flip-x">🐢</span>' : '🐢'}</div>
+              <div class="ref-track-flag ${c.trackDir}">🏁</div>
+            </div>
+            <div class="ref-track-info">
+              <span class="ref-track-dir ${c.trackColor}">
+                ${isRight ? '▶' : '◀'} ${c.dirLabel}
+              </span>
+              <span class="ref-track-quote ${c.trackColor}">${c.quote}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+
+    if (sec.type === 'magicButton') {
+      html += `<div class="ref-card">
+        <div class="ref-card-title">
+          <span class="ref-card-title-icon" style="background:${sec.iconBg}">${sec.icon}</span>
+          ${sec.title}
+        </div>
+        <div class="ref-magic-box">
+          <div class="ref-magic-text">${sec.text}</div>
+          <div class="ref-magic-button"><span>−</span></div>
+        </div>
+      </div>`;
+    }
+
+    if (sec.type === 'bossStage') {
+      html += `<div class="ref-card ref-boss-stage">
+        <div class="ref-boss-tag">Premium Stage</div>
+        <div class="ref-card-title">
+          <span class="ref-card-title-icon" style="background:${sec.iconBg}">${sec.icon}</span>
+          ${sec.title}
+        </div>
+        <div class="ref-boss-subtitle">${sec.subtitle}</div>
+        <div class="ref-steps">
+          ${sec.steps.map((st, i) => `<div class="ref-step">
+            ${i < sec.steps.length - 1 ? '<div class="ref-step-line"></div>' : ''}
+            <div class="ref-step-num ${st.numClass}">${st.num}</div>
+            <div class="ref-step-body ${st.bodyClass || ''}">
+              <div class="ref-step-label">${st.label}</div>
+              <div class="ref-step-emoji">
+                ${st.emoji}
+                ${st.badge ? `<span class="ref-step-badge ${st.badgeClass}">${st.badge}</span>` : ''}
+                ${st.quote ? `<span style="font-size:.7rem;font-weight:900;color:#2563eb;font-style:italic">${st.quote}</span>` : ''}
+              </div>
+            </div>
+          </div>`).join('')}
+        </div>
+        <div class="ref-key-message">
+          <div class="ref-key-tag">${sec.keyMessage.tag}</div>
+          <div class="ref-key-sub">${sec.keyMessage.sub}</div>
+          <div class="ref-key-main">${sec.keyMessage.main}</div>
+          <div class="ref-key-result"><span>${sec.keyMessage.result}</span></div>
+        </div>
+      </div>`;
+    }
+  });
+
+  html += '</div>';
+  return html;
+}
+
 // ── renderUnit ──
 function renderUnit(n) {
   const u = UNIT_DATA[n]; if (!u) return;
@@ -268,6 +379,9 @@ function renderUnit(n) {
   const whyHTML = `<div class="concept-section"><div class="concept-box concept-why"><h4 class="concept-box-title">왜 배울까?</h4>${u.whyVisual && DIAGRAM_MAP[u.whyVisual] ? `<div class="concept-box-visual">${DIAGRAM_MAP[u.whyVisual](color)}</div>` : ''}<p>${u.why}</p></div>`;
   const analogyHTML = `<div class="concept-box concept-analogy"><h4 class="concept-box-title">쉽게 이해하기</h4>${u.analogyVisual && DIAGRAM_MAP[u.analogyVisual] ? `<div class="concept-box-visual">${DIAGRAM_MAP[u.analogyVisual](color)}</div>` : ''}${u.analogySteps ? '<div class="analogy-steps">' + u.analogySteps.map((s,i) => `<div class="analogy-step"><div class="analogy-step-num">${i+1}</div><span><strong>${s.label}</strong> — ${s.text}</span></div>`).join('') + '</div>' : `<p>${u.analogy}</p>`}</div></div>`;
 
+  // Reference section
+  const referenceHTML = u.reference ? renderReference(u) : '';
+
   // Assemble page (flat scroll, no accordion)
   const pageEl = document.getElementById(`page-unit${n}`);
   pageEl.style.padding = '0';
@@ -284,6 +398,7 @@ function renderUnit(n) {
     formulaHTML,
     mistakesHTML,
     problemsHTML,
+    referenceHTML,
     '</div>'
   ].join('\n');
 
