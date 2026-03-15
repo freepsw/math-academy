@@ -167,15 +167,17 @@ function getCoordStyle() {
 }
 
 function initCoordDemo(container) {
-  container.innerHTML = `<div class="demo-card"><h3>🎯 좌표평면 <span class="demo-badge">인터랙티브</span></h3>
+  container.innerHTML = `<div class="demo-card-dark"><h3>좌표평면 놀이터</h3>
+    <p>그리드에서 점을 찍어 위치를 확인해 보세요!</p>
     <canvas id="coordCanvas" width="460" height="380"></canvas>
-    <div class="coord-info" id="coordInfo">← 캔버스를 클릭해 점을 찍어보세요!</div>
+    <div class="coord-info" id="coordInfo" style="color:#34d399">← 캔버스를 클릭해 점을 찍어보세요!</div>
     <div class="coord-points-list" id="coordPointsList"></div>
     <div style="display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap">
-      <button class="btn btn-ghost btn-sm" onclick="coordPoints=[];drawCoordPlane();document.getElementById('coordPointsList').innerHTML='';document.getElementById('coordInfo').textContent='← 클릭해 점을 찍어보세요!'">지우기</button>
-      <button class="btn btn-ghost btn-sm" onclick="addSpecialPoint(-3,4)">(−3, 4)</button>
-      <button class="btn btn-ghost btn-sm" onclick="addSpecialPoint(5,-2)">(5, −2)</button>
-    </div></div>`;
+      <button class="btn btn-ghost btn-sm" style="color:#94a3b8;border-color:#334155" onclick="coordPoints=[];drawCoordPlane();document.getElementById('coordPointsList').innerHTML='';document.getElementById('coordInfo').textContent='← 클릭해 점을 찍어보세요!'">지우기</button>
+      <button class="btn btn-ghost btn-sm" style="color:#94a3b8;border-color:#334155" onclick="addSpecialPoint(-3,4)">(−3, 4)</button>
+      <button class="btn btn-ghost btn-sm" style="color:#94a3b8;border-color:#334155" onclick="addSpecialPoint(5,-2)">(5, −2)</button>
+    </div>
+    <button class="demo-cta-btn unit4" onclick="addSpecialPoint(2,3)">놀이터 시작하기</button></div>`;
   coordPoints = [];
   drawCoordPlane();
   document.getElementById('coordCanvas').addEventListener('click', function(e) {
@@ -229,11 +231,12 @@ function drawCoordPlane() {
 }
 
 function initPropGraphDemo(container) {
-  container.insertAdjacentHTML('beforeend', `<div class="demo-card"><h3>📈 정비례·반비례 그래프 <span class="demo-badge">인터랙티브</span></h3>
-    <div class="prop-controls">
-      <label>y =</label><div class="prop-k-display" id="propKDisplay">2</div><label>× x</label>
+  container.insertAdjacentHTML('beforeend', `<div class="demo-card-dark"><h3>비례 그래프 놀이터</h3>
+    <p>슬라이더를 조절해 비례 그래프의 변화를 관찰해보세요!</p>
+    <div class="prop-controls" style="margin-bottom:12px">
+      <label style="color:#e2e8f0">y =</label><div class="prop-k-display" id="propKDisplay" style="color:#34d399">2</div><label style="color:#e2e8f0">× x</label>
       <input type="range" id="propSlider" min="-4" max="4" step="0.5" value="2" oninput="updatePropGraph()">
-      <select id="propType" onchange="updatePropGraph()">
+      <select id="propType" onchange="updatePropGraph()" style="background:#334155;color:#e2e8f0;border-color:#475569">
         <option value="proportional">정비례 y=ax</option>
         <option value="inverse">반비례 y=a/x</option>
       </select>

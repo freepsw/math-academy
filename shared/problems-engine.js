@@ -36,29 +36,78 @@ function renderProblems(unit) {
   const probs = PROBLEMS[unit] || [];
   container.innerHTML = probs.map((p,i) => {
     const color = unitColors[unit];
-    const levelLabel = p.level==='easy'?'기초':p.level==='medium'?'표준':'응용';
-    const choices = p.choices.map((c,ci) => `<button class="prob-choice" data-prob="${p.id}" data-ci="${ci}" onclick="checkAnswer('${p.id}',${ci},${p.ans})">${c}</button>`).join('');
+    const levelLabel = p.level==='easy'?'★ 기초 레벨':p.level==='medium'?'★★ 표준 레벨':'★★★ 응용 레벨';
+    const choices = p.choices.map((c,ci) => `<button class="prob-choice" data-prob="${p.id}" data-ci="${ci}" onclick="selectAnswer('${p.id}',${ci})">${c}</button>`).join('');
+    const alreadySolved = state.solved.has(p.id);
     return `<div class="prob-card" id="${p.id}-card">
-      <div class="prob-header"><div class="prob-num" style="background:${color}">${i+1}</div><div style="font-size:.85rem;font-weight:600;flex:1">문제 ${i+1}</div><span class="prob-level ${p.level}">${levelLabel}</span></div>
-      <div class="prob-q">${p.q}</div>
-      <div class="prob-choices" id="${p.id}-choices">${choices}</div>
-      <button class="prob-hint-btn" onclick="this.nextElementSibling.classList.toggle('show')">힌트 보기</button>
+      <div class="prob-header">
+        <span class="prob-level ${p.level}">${levelLabel}</span>
+        <div style="flex:1"></div>
+        <button class="prob-hint-btn" onclick="this.closest('.prob-card').querySelector('.prob-hint').classList.toggle('show')">💡 힌트보기</button>
+      </div>
       <div class="prob-hint">${renderHintHTML(p.hint)}</div>
+      <div class="prob-q">Q. ${p.q}</div>
+      <div class="prob-choices" id="${p.id}-choices" data-ans="${p.ans}" data-chosen="-1">${choices}</div>
+      <button class="prob-submit-btn unit${unit}" id="${p.id}-submit" disabled onclick="checkAnswer('${p.id}',${unit})"${alreadySolved?' style="display:none"':''}>정답 확인</button>
       <div class="feedback" id="${p.id}-fb"></div>
       <div class="prob-explanation" id="${p.id}-exp"><h4>풀이 과정</h4>${renderExplainHTML(p.explain, color)}</div>
     </div>`;
   }).join('');
+
+  // Re-apply solved state for already solved problems
+  probs.forEach(p => {
+    if (state.solved.has(p.id)) {
+      const choicesEl = document.getElementById(`${p.id}-choices`);
+      if (choicesEl) {
+        const choices = choicesEl.querySelectorAll('.prob-choice');
+        choices.forEach((c,i) => {
+          if (i === p.ans) c.classList.add('correct');
+          c.classList.add('disabled');
+        });
+      }
+      const fb = document.getElementById(`${p.id}-fb`);
+      if (fb) { fb.className = 'feedback show correct-fb'; fb.textContent = '정답입니다! 훌륭해요!'; }
+      const exp = document.getElementById(`${p.id}-exp`);
+      if (exp) exp.classList.add('show');
+    }
+  });
 }
 
-function checkAnswer(id, chosen, correct) {
+function selectAnswer(id, ci) {
   if (state.solved.has(id)) return;
   const choicesEl = document.getElementById(`${id}-choices`);
+  if (!choicesEl) return;
+  // Clear previous selection
+  choicesEl.querySelectorAll('.prob-choice').forEach(c => c.classList.remove('selected'));
+  // Highlight selected
+  const selected = choicesEl.querySelector(`[data-ci="${ci}"]`);
+  if (selected) selected.classList.add('selected');
+  // Store chosen index
+  choicesEl.dataset.chosen = ci;
+  // Enable submit button
+  const submitBtn = document.getElementById(`${id}-submit`);
+  if (submitBtn) submitBtn.disabled = false;
+}
+
+function checkAnswer(id, unit) {
+  if (state.solved.has(id)) return;
+  const choicesEl = document.getElementById(`${id}-choices`);
+  if (!choicesEl) return;
+  const chosen = parseInt(choicesEl.dataset.chosen);
+  const correct = parseInt(choicesEl.dataset.ans);
+  if (chosen < 0) return;
+
   const choices = choicesEl.querySelectorAll('.prob-choice');
   choices.forEach((c,i) => {
     if (i === correct) c.classList.add('correct');
-    else if (i === chosen) c.classList.add('wrong');
+    else if (i === chosen && chosen !== correct) c.classList.add('wrong');
     c.classList.add('disabled');
   });
+
+  // Hide submit button
+  const submitBtn = document.getElementById(`${id}-submit`);
+  if (submitBtn) submitBtn.style.display = 'none';
+
   const fb = document.getElementById(`${id}-fb`);
   fb.classList.add('show');
   if (chosen === correct) {
@@ -66,10 +115,10 @@ function checkAnswer(id, chosen, correct) {
     state.solved.add(id); updateProgress(); showToast('정답! +1점');
   } else {
     fb.className = 'feedback show wrong-fb'; fb.textContent = '틀렸어요. 풀이를 확인해보세요.';
-    for (const [unit, probs] of Object.entries(PROBLEMS)) {
+    for (const [u, probs] of Object.entries(PROBLEMS)) {
       const p = probs.find(pr => pr.id === id);
       if (p) {
-        state.wrongNotes.push({id:p.id, unit:parseInt(unit), q:p.q, chosen:p.choices[chosen], correct:p.choices[correct], explain:p.explain, color:unitColors[parseInt(unit)]});
+        state.wrongNotes.push({id:p.id, unit:parseInt(u), q:p.q, chosen:p.choices[chosen], correct:p.choices[correct], explain:p.explain, color:unitColors[parseInt(u)]});
         break;
       }
     }

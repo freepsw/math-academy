@@ -149,14 +149,15 @@ var balanceData = [
 ];
 
 function initBalanceDemo(container) {
-  container.innerHTML = `<div class="demo-card"><h3>⚖️ 방정식 저울 <span class="demo-badge">인터랙티브</span></h3>
-    <p style="font-size:.85rem;color:var(--color-text-muted);margin-bottom:12px">3x + 6 = 15 를 저울로 단계별로 풀어봅시다.</p>
+  container.innerHTML = `<div class="demo-card-dark"><h3>방정식 풀이 실험실</h3>
+    <p>저울을 조절하며 등식의 성질을 배워보세요!</p>
     <div class="balance-wrap"><svg id="balanceSVG" viewBox="0 0 500 200" width="500" height="200"></svg></div>
     <div class="balance-steps" id="balanceSteps"></div>
-    <div class="balance-controls">
+    <div class="balance-controls" style="margin-top:8px">
       <button class="btn btn-unit3 btn-sm" onclick="nextBalanceStep()">다음 단계 →</button>
-      <button class="btn btn-ghost btn-sm" onclick="resetBalance()">처음으로</button>
-    </div></div>`;
+      <button class="btn btn-ghost btn-sm" style="color:#94a3b8;border-color:#334155" onclick="resetBalance()">처음으로</button>
+    </div>
+    <button class="demo-cta-btn unit3" onclick="resetBalance();nextBalanceStep()">실험실 시작하기</button></div>`;
   balanceStep = 0;
   drawBalanceSVG(0);
 }

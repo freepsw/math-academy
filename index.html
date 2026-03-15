@@ -11,9 +11,21 @@
 </head>
 <body>
 
-<!-- Top Header -->
-<header class="top-header" id="topHeader">
-  <button class="back-btn" id="backBtn" onclick="navigate('home')" style="display:none">
+<!-- Home Top Bar (only visible on home) -->
+<header class="home-top-bar" id="homeTopBar">
+  <div class="logo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    막둥이 수학
+  </div>
+  <div class="home-top-bar-right">
+    <button class="bell-btn" aria-label="알림"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+    <button class="avatar-btn" onclick="navigate('profile')">세</button>
+  </div>
+</header>
+
+<!-- Sub Page Top Bar (visible on sub-pages) -->
+<header class="sub-top-bar" id="subTopBar">
+  <button class="back-btn" id="backBtn" onclick="navigate('home')">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
   </button>
   <h1 class="header-title" id="headerTitle">막둥이 중1 수학</h1>
@@ -24,9 +36,9 @@
 
 <!-- Page containers -->
 <div id="page-home" class="page"></div>
+<div id="page-path" class="page"></div>
 <div id="page-notes" class="page"></div>
-<div id="page-resources" class="page"></div>
-<div id="page-settings" class="page"></div>
+<div id="page-profile" class="page"></div>
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav" id="bottomNav">
@@ -34,17 +46,17 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
     <span>홈</span>
   </div>
-  <div class="bottom-nav-item" data-nav="notes" onclick="navigate('notes')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-    <span>오답노트</span>
-  </div>
-  <div class="bottom-nav-item" data-nav="resources" onclick="navigate('resources')">
+  <div class="bottom-nav-item" data-nav="path" onclick="navigate('path')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-    <span>학습자료</span>
+    <span>학습 경로</span>
   </div>
-  <div class="bottom-nav-item" data-nav="settings" onclick="navigate('settings')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    <span>설정</span>
+  <div class="bottom-nav-item" data-nav="notes" onclick="navigate('notes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M14 8h4"/><path d="M14 12h4"/><path d="M14 16h4"/></svg>
+    <span>오답 노트</span>
+  </div>
+  <div class="bottom-nav-item" data-nav="profile" onclick="navigate('profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>프로필</span>
   </div>
 </nav>
 
@@ -94,7 +106,7 @@ const BOOKS = [
 ];
 
 const PAGE_TITLES = {
-  home:'막둥이 중1 수학', notes:'오답노트', resources:'학습 자료', settings:'설정',
+  home:'막둥이 중1 수학', path:'학습 경로', notes:'오답노트', profile:'프로필',
 };
 
 function navigate(page) {
@@ -103,16 +115,18 @@ function navigate(page) {
   const target = document.getElementById('page-' + page);
   if (target) target.classList.add('active');
   document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
-  const navMap = {home:'home',notes:'notes',resources:'resources',settings:'settings'};
-  const activeNav = document.querySelector(`.bottom-nav-item[data-nav="${navMap[page]||'home'}"]`);
+  const activeNav = document.querySelector(`.bottom-nav-item[data-nav="${page}"]`);
   if (activeNav) activeNav.classList.add('active');
+  // Toggle headers
+  document.getElementById('homeTopBar').style.display = (page === 'home') ? 'flex' : 'none';
+  const subBar = document.getElementById('subTopBar');
+  subBar.style.display = (page === 'home') ? 'none' : 'flex';
   document.getElementById('headerTitle').textContent = PAGE_TITLES[page] || '막둥이 중1 수학';
-  document.getElementById('backBtn').style.display = (page === 'home') ? 'none' : 'flex';
   switch(page){
     case 'home': renderHome(); break;
+    case 'path': renderPath(); break;
     case 'notes': renderNotes(); break;
-    case 'resources': renderResources(); break;
-    case 'settings': renderSettings(); break;
+    case 'profile': renderProfile(); break;
   }
   window.scrollTo(0, 0);
   location.hash = page;
@@ -121,32 +135,60 @@ function navigate(page) {
 function renderHome() {
   const totalProblems = Object.values(PROBLEMS).reduce((s, a) => s + a.length, 0) || 16;
   const totalSolved = state.solved.size, pct = Math.round((totalSolved/totalProblems)*100);
-  const quote = QUOTES[Math.floor(Math.random()*QUOTES.length)];
-  const motivText = pct===0?'첫 문제를 풀어볼까요?':pct<50?'좋은 출발이에요!':pct<100?'절반 넘었어요!':'모든 문제를 마스터했어요!';
+  const pts = totalSolved * (100 / totalProblems);
 
   const unitCards = UNIT_META.map(u => {
     const solved = _unitSolved(u.n);
     const unitTotal = (PROBLEMS[u.n]||[]).length || 4;
-    const done = solved===unitTotal, label = done?'완료':solved>0?'진행 중':'대기';
-    const cls = done?'status-done':solved>0?'status-progress':'status-wait';
-    return `<div class="unit-card" onclick="window.location.href='lectures/unit${u.n}.html'">
-      <div class="unit-card-header"><span class="unit-emoji">${u.emoji}</span><span class="unit-badge ${cls}">${label}</span></div>
-      <div class="unit-card-num">단원 ${u.n}</div><div class="unit-card-title">${u.title}</div>
-      <div class="unit-card-progress"><div class="mini-progress-bar"><div class="mini-progress-fill" style="width:${(solved/unitTotal)*100}%;background:${u.color}"></div></div><span class="unit-card-fraction">${solved}/${unitTotal}</span></div>
+    const unitPct = Math.round((solved/unitTotal)*100);
+    return `<div class="unit-card" onclick="window.location.href='lectures/unit${u.n}.html'" style="border-top:3px solid ${u.color}">
+      <div style="width:40px;height:40px;border-radius:10px;background:${u.colorLight};display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:8px">${u.emoji}</div>
+      <div class="unit-card-num" style="color:${u.color}">Unit ${u.n}</div>
+      <div class="unit-card-title">${u.title}</div>
+      <div class="unit-card-progress"><div class="mini-progress-bar"><div class="mini-progress-fill" style="width:${unitPct}%;background:${u.color}"></div></div><span class="unit-card-fraction">${unitPct}%</span></div>
     </div>`;
   }).join('');
 
   document.getElementById('page-home').innerHTML = `
-    <section class="welcome-section"><h2 class="welcome-title">반가워요, 세범!</h2><p class="welcome-sub">수학의 본질을 꿰뚫어 볼까요?</p></section>
-    <section class="progress-card"><div class="progress-card-header"><span class="progress-label">전체 진도</span><span class="progress-pct">${pct}%</span></div>
-      <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBar" style="width:${pct}%"></div></div>
-      <p class="progress-text" id="progressText">${totalSolved} / ${totalProblems} 문제 완료</p><p class="progress-motiv">${motivText}</p></section>
-    <section class="unit-section"><div class="section-header"><h3 class="section-title">단원별 학습 현황</h3></div><div class="unit-grid">${unitCards}</div></section>
-    <section class="quick-actions">
-      <div class="quick-card" onclick="navigate('notes')"><div class="quick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="quick-label">오답 노트</div><div class="quick-count">${state.wrongNotes.length}개</div></div>
-      <div class="quick-card" onclick="navigate('resources')"><div class="quick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="quick-label">학습 자료</div><div class="quick-count">보기</div></div>
+    <div class="welcome-card">
+      <div class="welcome-card-content">
+        <div class="welcome-avatar">👋<div class="welcome-level-badge">LV.12</div></div>
+        <div class="welcome-text">
+          <h2>반가워요, 세범! 👋</h2>
+          <p>오늘의 목표: 소인수분해 10문제</p>
+          <div class="welcome-streak">🔥 7일 연속 학습 중</div>
+        </div>
+      </div>
+    </div>
+
+    <section class="progress-card">
+      <div style="margin-bottom:4px;font-size:.9rem;font-weight:600">전체 성취도</div>
+      <p style="font-size:.85rem;color:var(--color-text-muted);margin-bottom:8px">목표 달성까지 얼마 남지 않았어요!</p>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px">
+        <div>
+          <div class="progress-card-big-pct">${pct}<span style="font-size:1rem">%</span></div>
+        </div>
+        <div class="progress-card-pts">${Math.round(pts)} <span>/ 100 pts</span></div>
+      </div>
     </section>
-    <section class="quote-banner"><p class="quote-text">${quote}</p></section>`;
+
+    <section>
+      <div class="section-header"><h3 class="section-title">학습 단원</h3><span style="color:var(--color-primary);font-size:.85rem;font-weight:600;cursor:pointer">전체보기</span></div>
+      <div class="unit-grid">${unitCards}</div>
+    </section>
+
+    <section class="quick-actions">
+      <div class="quick-card" onclick="navigate('notes')" style="background:var(--color-surface)">
+        <div class="quick-icon" style="background:var(--color-primary-light)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg></div>
+        <div class="quick-label">오답 노트</div>
+        <div class="quick-count">${state.wrongNotes.length}개</div>
+      </div>
+      <div class="quick-card" style="background:#1e293b;color:#e2e8f0">
+        <div class="quick-icon" style="background:rgba(251,146,60,.2)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+        <div class="quick-label">성취 업적</div>
+        <div class="quick-count" style="color:#94a3b8">보기</div>
+      </div>
+    </section>`;
 }
 
 function renderNotes() {
@@ -171,8 +213,8 @@ function renderNotes() {
     <button class="btn btn-ghost btn-sm" onclick="state.wrongNotes=[];saveState();renderNotes();">전체 삭제</button></div>${cards}`;
 }
 
-function renderResources() {
-  const el = document.getElementById('page-resources');
+function renderPath() {
+  const el = document.getElementById('page-path');
   const ytCards = YT_VIDEOS.map(v => {
     const uColors = {0:'var(--color-primary)',1:'var(--color-unit1)',2:'var(--color-unit2)',3:'var(--color-unit3)',4:'var(--color-unit4)'};
     const uBg = {0:'var(--color-primary-light)',1:'var(--color-unit1-light)',2:'var(--color-unit2-light)',3:'var(--color-unit3-light)',4:'var(--color-unit4-light)'};
@@ -181,9 +223,7 @@ function renderResources() {
       <div class="yt-info"><div class="yt-channel">${v.channel}</div><div class="yt-title">${v.title}</div><div class="yt-desc">${v.desc}</div><span class="yt-unit-badge" style="background:${uBg[v.unit]};color:${uColors[v.unit]}">${v.label}</span></div>
     </div>`;
   }).join('');
-
   const bookCards = BOOKS.map(b => `<div class="book-card"><span class="book-step">${b.step}</span><div class="book-info"><div class="book-name">${b.name}</div><div class="book-meta">${b.pub} · ${b.desc}</div></div></div>`).join('');
-
   el.innerHTML = `
     <div class="resource-section"><h3>추천 유튜브 영상</h3><div class="yt-grid">${ytCards}</div></div>
     <div class="resource-section"><h3>추천 교재</h3>${bookCards}</div>
@@ -205,18 +245,30 @@ function renderResources() {
       </div></div>`;
 }
 
-function renderSettings() {
+function renderProfile() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const el = document.getElementById('page-settings');
+  const totalProblems = Object.values(PROBLEMS).reduce((s, a) => s + a.length, 0) || 16;
+  const totalSolved = state.solved.size;
+  const el = document.getElementById('page-profile');
   el.innerHTML = `
+    <div style="text-align:center;padding:20px 0">
+      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#fb923c,#f97316);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;font-weight:700">세</div>
+      <h3 style="font-size:1.2rem;font-weight:700">세범</h3>
+      <p style="color:var(--color-text-muted);font-size:.85rem">중학교 1학년 · LV.12</p>
+      <div style="display:flex;justify-content:center;gap:24px;margin-top:16px">
+        <div style="text-align:center"><div style="font-size:1.2rem;font-weight:700">${totalSolved}</div><div style="font-size:.75rem;color:var(--color-text-muted)">풀은 문제</div></div>
+        <div style="text-align:center"><div style="font-size:1.2rem;font-weight:700">7일</div><div style="font-size:.75rem;color:var(--color-text-muted)">연속 학습</div></div>
+        <div style="text-align:center"><div style="font-size:1.2rem;font-weight:700">${state.wrongNotes.length}</div><div style="font-size:.75rem;color:var(--color-text-muted)">오답 노트</div></div>
+      </div>
+    </div>
     <div class="setting-group"><div class="setting-group-title">화면</div>
-      <div class="setting-item" onclick="toggleTheme();renderSettings()"><div><div class="setting-label">다크 모드</div><div class="setting-desc">어두운 화면으로 전환</div></div><div class="toggle ${isDark?'on':''}"></div></div>
+      <div class="setting-item" onclick="toggleTheme();renderProfile()"><div><div class="setting-label">다크 모드</div><div class="setting-desc">어두운 화면으로 전환</div></div><div class="toggle ${isDark?'on':''}"></div></div>
     </div>
     <div class="setting-group"><div class="setting-group-title">학습</div>
-      <div class="setting-item" onclick="navigate('resources')"><div><div class="setting-label">학습 자료</div><div class="setting-desc">유튜브, 교재, 로드맵</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+      <div class="setting-item" onclick="navigate('path')"><div><div class="setting-label">학습 자료</div><div class="setting-desc">유튜브, 교재, 로드맵</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
       <div class="setting-item" onclick="showModal('<h3 style=\\'margin-bottom:12px\\'>진도 초기화</h3><p style=\\'margin-bottom:16px;color:var(--color-text-muted)\\'>모든 풀이 기록과 오답노트가 삭제됩니다.</p><div style=\\'display:flex;gap:8px\\'><button class=\\'btn btn-danger\\' onclick=\\'state.solved.clear();state.wrongNotes=[];saveState();closeModal();navigate(\"home\");showToast(\"초기화 완료\")\\'>초기화</button><button class=\\'btn btn-ghost\\' onclick=\\'closeModal()\\'>취소</button></div>')"><div><div class="setting-label">진도 초기화</div><div class="setting-desc">모든 학습 기록 삭제</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error)" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
     </div>
-    <div class="app-info"><p><strong>막둥이 중1 수학</strong> — 세범이의 수학 완전정복</p><p>인터랙티브 수학 학습</p><p style="margin-top:8px">v2.0</p></div>`;
+    <div class="app-info"><p><strong>막둥이 중1 수학</strong> — 세범이의 수학 완전정복</p><p>v3.0</p></div>`;
 }
 
 // ── SPA 해시 라우팅 ──
